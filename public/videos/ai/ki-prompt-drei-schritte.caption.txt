@@ -1,0 +1,11 @@
+Bessere KI-Antworten beginnen nicht mit einem längeren Prompt, sondern mit einer klareren Anweisung.
+
+1. Ziel: Was soll herauskommen?
+2. Kontext: Für wen und wofür?
+3. Format: Liste, Tabelle oder Fließtext?
+
+Beispiel: „Erstelle für Einsteiger eine Checkliste mit 5 Punkten, wie sie einen KI-Text auf Fakten prüfen. Max. 10 Wörter pro Punkt.“
+
+Welche Angabe verbesserst du zuerst?
+
+#KI #PromptEngineering #KünstlicheIntelligenz #Frickeldave
