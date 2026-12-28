@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Plattformunabhängiges Merge-Script für Feature → Dev → Main Workflow
+ * Plattformunabhängiges Merge-Script für Feature → Main Workflow
  * 
  * Features:
  * - Erstellt PRs via GitHub CLI
@@ -10,7 +10,6 @@
  * 
  * Usage:
  *   node scripts/merge-branches.mjs          # Automatische Branch-Erkennung
- *   node scripts/merge-branches.mjs dev      # Explizit zu dev mergen
  *   node scripts/merge-branches.mjs main     # Explizit zu main mergen
  */
 
@@ -119,44 +118,21 @@ function determineTargetBranch(currentBranch, explicitTarget) {
     return explicitTarget;
   }
 
-  // Feature Branch → dev (inkl. Issue-Branches wie "60-...")
-  if (currentBranch.startsWith('feature/') || currentBranch.startsWith('fix/') || 
+  if (currentBranch.startsWith('feature/') || currentBranch.startsWith('fix/') ||
       currentBranch.startsWith('docs/') || currentBranch.startsWith('chore/') ||
-      /^\d+-/.test(currentBranch)) {  // Issue-Branches wie "60-implement-feature"
-    return 'dev';
-  }
-
-  // dev → main
-  if (currentBranch === 'dev') {
+      /^\d+-/.test(currentBranch)) {
     return 'main';
   }
 
   log.error(`Unbekannter Branch-Type: ${currentBranch}`);
-  log.info('Unterstützte Branches: feature/*, fix/*, docs/*, chore/*, <issue-nr>-*, dev');
+  log.info('Unterstützte Branches: feature/*, fix/*, docs/*, chore/*, <issue-nr>-*');
   process.exit(1);
 }
 
 /**
  * Bestimmt Merge-Strategy basierend auf Source → Target
  */
-function getMergeStrategy(sourceBranch, targetBranch) {
-  // Feature Branch → dev: Feature Branch gewinnt
-  if (targetBranch === 'dev') {
-    return {
-      strategy: 'ours',
-      description: `${sourceBranch} gewinnt bei Konflikten`,
-    };
-  }
-
-  // dev → main: dev (Source) gewinnt
-  if (sourceBranch === 'dev' && targetBranch === 'main') {
-    return {
-      strategy: 'ours',
-      description: 'dev gewinnt bei Konflikten',
-    };
-  }
-
-  // Default: Target gewinnt
+function getMergeStrategy(_sourceBranch, targetBranch) {
   return {
     strategy: 'theirs',
     description: `${targetBranch} gewinnt bei Konflikten`,

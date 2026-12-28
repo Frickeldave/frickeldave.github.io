@@ -14,7 +14,6 @@ direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten:
 - [Build und 3D-Modelle](#build-und-3d-modelle)
 - [Prosa-Prüfung mit Vale](#prosa-prüfung-mit-vale)
 - [Issue- und Branch-Workflows](#issue--und-branch-workflows)
-- [Release-Gate für Pull Requests](#release-gate-für-pull-requests)
 - [Gemeinsame Module](#gemeinsame-module)
 - [Projekt-Board synchronisieren](#projekt-board-synchronisieren)
 - [Übersetzung von Inhalten](#übersetzung-von-inhalten)
@@ -117,8 +116,8 @@ npm run start-work -- IS_480 --prompt "Setze beim letzten Schritt fort"
 
 Bereitet die Umsetzung eines Issues vor: löst den kanonischen Issue-Kontext auf, prüft bei Bedarf die
 Issue-Gates, legt den Issue-Branch nach Conventional Branch Names an
-(`<type>/issue-<n>-<slug>` auf Basis von `dev`) und erstellt bzw. verwendet den kanonischen Worktree
-wieder. Danach öffnet das Skript den Draft-PR gegen `dev` und startet Copilot im Worktree mit dem
+(`<type>/issue-<n>-<slug>` auf Basis von `main`) und erstellt bzw. verwendet den kanonischen Worktree
+wieder. Danach öffnet das Skript den Draft-PR gegen `main` und startet Copilot im Worktree mit dem
 Hinweis, `.github/prompts/startwork.prompt.md` zu lesen.
 
 Flags: `--notmux` (ohne tmux-Session, auf Windows der Standardweg), `--prompt <text>`,
@@ -157,21 +156,20 @@ erst nach ausdrücklicher menschlicher Freigabe. `--model` und `--no-provider` v
 
 Kein eigenständiges Kommando, sondern ein Modul für die Start-Flow-Skripte: Es leitet Branch-Typ und
 -slug aus dem Issue ab und erzeugt den Branch nach der Repo-Policy
-`<type>/issue-<n>-<slug>` mit Basis `dev`. Das frühere Schema `squad/<issue>-<type>` ist bewusst
+`<type>/issue-<n>-<slug>` mit Basis `main`. Das frühere Schema `squad/<issue>-<type>` ist bewusst
 entfernt, weil `.husky/pre-push-validate.js` nur Conventional Branch Names akzeptiert.
 
 ### `merge-branches.mjs`
 
 ```bash
 node scripts/merge-branches.mjs          # automatische Branch-Erkennung
-node scripts/merge-branches.mjs dev      # explizit nach dev
 node scripts/merge-branches.mjs main     # explizit nach main
 ```
 
 Erstellt über die GitHub CLI einen Pull Request, kann ihn per Auto-Merge zusammenführen und bietet bei
 Konflikten eine interaktive Auflösung an. Für `main` ist das Skript **nicht** der Release-Weg: Die
-Produktion läuft ausschließlich über `fd-promote-prd.yml` und `fd-deploy-prd.yml` mit Versions-Gate
-(siehe [FR006](../docs/features/fr006-autodeploy.md)).
+Die Produktion läuft manuell über `fd-deploy-prd.yml` mit CI-Gate und Versionsprüfung
+(siehe [Versionierung und Release](../docs/workflow/versionierung%20und%20release.md)).
 
 ### `versionbump.mjs`
 
@@ -182,18 +180,16 @@ npm run versionbump 1.2.3      # Version direkt setzen
 
 Hebt `version` in `package.json` und `package-lock.json` an und verschiebt die Einträge unter
 `## [Unreleased]` in einen neuen Abschnitt `## [x.y.z]` in `CHANGELOG.md`. Genau diesen Abschnitt
-verlangt `fd-deploy-prd` vor einem Promote. Das Skript committet und pusht nicht — Commit und Push
+verlangt `fd-deploy-prd` vor einem Release. Das Skript committet und pusht nicht — Commit und Push
 bleiben ein bewusster eigener Schritt.
 
 ## Katalog-Deploy klassifizieren
 
-`catalog-only.mjs` beantwortet die Frage, ob ein Diff einen Katalog-Deploy ohne
-Versions-Bump erlaubt. `fd-deploy-prd` nutzt das Gate, um Katalogänderungen auch dann nach
-`main` zu promoten, wenn `dev` zusätzlich deploy-neutrale Pfade enthält (Docs, `.squad`,
-`.github`, Tests, `CHANGELOG.md` …).
+`catalog-only.mjs` klassifiziert einen Diff in verwaltete Katalogpfade, deploy-neutrale
+und seitenrelevante Pfade.
 
 ```bash
-git diff --name-only origin/main origin/dev | node scripts/catalog-only.mjs
+git diff --name-only origin/main HEAD | node scripts/catalog-only.mjs
 ```
 
 Exit `0` nur bei mindestens einem verwalteten Katalogpfad (`public/data/handmade.json`,
@@ -211,27 +207,6 @@ Optionen: `--mode=is-managed` verlangt weiterhin den reinen Katalog-Diff (Exit `
 ausschließlich verwalteten Pfaden), `--json` gibt die vollständige Klassifikation
 (`catalog_only`, `promote_safe`, `managed`, `neutral`, `site`, `files`, `classification`,
 `summary`) als eine JSON-Zeile aus.
-
-## Release-Gate für Pull Requests
-
-Zwei Skripte, ein Regelwerk. `release-gate.mjs` ist rein (keine Seiteneffekte, kein `git`/`gh`) und
-exportiert `evaluateReleaseGate()`, `extractDevReleaseVersion()`, `findHighestDevReleaseVersion()`
-und `readRootVersion()`. `check-release-label.mjs` ist die CLI davor; sie wird vom PR-Check
-`fd-pr-release-label` und vom Husky-Hook `.husky/pre-push` aufgerufen.
-
-```bash
-# CI-Modus (bindend): Labels aus LABELS-Env oder GitHub-API
-node scripts/check-release-label.mjs --ci --repo Frickeldave/frickeldave.github.io --base dev
-
-# Lokaler Modus (Husky-Hook): liest den offenen PR zum aktuellen Branch über gh
-node scripts/check-release-label.mjs
-```
-
-Regeln: genau eines von `release:yes` / `release:no`; `release:yes` verlangt eine strikt höhere
-Version als das höchste `dev-v*`-Release, `release:no` exakt die Version an der Merge-Base mit
-`origin/dev`. Der lokale Modus blockiert nur bei einem offenen `dev`-PR mit Regelverstoß — fehlt
-`gh`, gibt es keinen PR oder ist etwas nicht lesbar, endet er grün. Details in
-[Versionierung und Release](../docs/workflow/versionierung%20und%20release.md).
 
 ## Gemeinsame Module
 
@@ -370,8 +345,7 @@ Fügt die neue Episode mit einer eindeutigen fünfstelligen ID am Anfang des Epi
 - `npm run test:scripts` — Tests der Start-Flow- und Release-Skripte:
   `start-work.test.mjs`, `start-reqeng.test.mjs`, `start-review.test.mjs`, `start-flow-flags.test.mjs`,
   `flow-shared.test.mjs`, `platform-shared.test.mjs`, `copilot-environment.test.mjs`,
-  `ensure-issue-branch.test.mjs`, `versionbump.test.mjs`, `release-gate.test.mjs`,
-  `check-release-label.test.mjs`, `catalog-only.test.mjs`. Der Lauf braucht
+  `ensure-issue-branch.test.mjs`, `versionbump.test.mjs`, `catalog-only.test.mjs`. Der Lauf braucht
   `--experimental-test-module-mocks`.
 - `npm run test:bootstrap` — Tests des Bootstrap-Skripts.
 - `test-mock-support.mjs` — Adapter, der die für vitest geschriebenen Tests auf `node --test`
@@ -392,5 +366,5 @@ Playwright-e2e-Tests und der 3D-Build-Test liegen außerhalb von `scripts/` unte
 - **Branch- und Commit-Konventionen** für Skript-Änderungen stehen in
   [Richtlinien für Commit-Messages](../docs/12-dev-messages.md) und
   [Branching- und Naming-Strategie](../docs/13-dev-branch-naming-strategy.md).
-- **Release-Weg** ist in [FR006](../docs/features/fr006-autodeploy.md) beschrieben; `main` wird nur
-  über `fd-promote-prd` und `fd-deploy-prd` aktualisiert.
+- **Release-Weg** ist in [Versionierung und Release](../docs/workflow/versionierung%20und%20release.md)
+  beschrieben; `main` wird manuell über `fd-deploy-prd` deployt.

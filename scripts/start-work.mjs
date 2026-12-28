@@ -1176,21 +1176,9 @@ async function resolveCurrentTmuxContext(
   };
 }
 
-/**
- * Feature-Branches MÜSSEN von „dev“ abzweigen (dev-first-Policy, #116). Das ist
- * unabhängig von `resolveDefaultBranch()`, das den Default-Branch des
- * Repositories abbildet (z. B. „main“) und NICHT als stiller Fallback für neue
- * Feature-Branches dienen darf. Der Review-Modus (PR) ist nicht betroffen: Er
- * nutzt weiterhin das tatsächliche `baseRefName` des PRs, weil ein Review auf
- * der echten Basis eines bereits existierenden PRs arbeitet.
- */
-const FEATURE_BRANCH_BASE = 'dev';
+const FEATURE_BRANCH_BASE = 'main';
 
-/**
- * Bricht hart ab („fail closed“), bevor Branch, Worktree oder PR entstehen,
- * wenn „dev“ lokal oder auf origin nicht auflösbar ist (#116).
- */
-function ensureDevBaseBranchAvailable(
+function ensureBaseBranchAvailable(
   repoRoot,
   baseBranch = FEATURE_BRANCH_BASE,
   {
@@ -1210,8 +1198,8 @@ function ensureDevBaseBranchAvailable(
     resolveRef(repoRoot, baseBranch);
   } catch {
     throw new Error(
-      `Dev-first policy violation: base branch "${baseBranch}" is unavailable locally and on origin. ` +
-        'Feature branches must start from "dev"; create/push "dev" before starting new issue work.'
+      `Base branch policy violation: base branch "${baseBranch}" is unavailable locally and on origin. ` +
+        'Feature branches must start from "main"; create/push "main" before starting new issue work.'
     );
   }
 }
@@ -1226,7 +1214,7 @@ function ensureDevBaseBranchAvailable(
 function resolveBranchContext(
   issueContext,
   repoRoot,
-  { ensureDevBaseAvailable = ensureDevBaseBranchAvailable } = {}
+  { ensureBaseAvailable = ensureBaseBranchAvailable } = {}
 ) {
   if (issueContext.requestedType === 'pr') {
     return {
@@ -1238,9 +1226,7 @@ function resolveBranchContext(
     };
   }
 
-  // Hart abbrechen, bevor Branch, Worktree oder PR entstehen, wenn „dev“
-  // lokal und auf origin nicht verfügbar ist (#116).
-  ensureDevBaseAvailable(repoRoot, FEATURE_BRANCH_BASE);
+  ensureBaseAvailable(repoRoot, FEATURE_BRANCH_BASE);
 
   return {
     // Gemeinsam mit ensure-issue-branch.mjs genutzt, damit beide Abläufe exakt
@@ -2198,7 +2184,7 @@ export {
   createPortEnvironment,
   createCopilotWindow,
   ensureBranchReadyForWorktree,
-  ensureDevBaseBranchAvailable,
+  ensureBaseBranchAvailable,
   ensureDispatchPrContext,
   ensureWorkflowPromptAvailable,
   formatActiveIssueTimestamp,

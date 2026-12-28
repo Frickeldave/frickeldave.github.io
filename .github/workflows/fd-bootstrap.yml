@@ -24,9 +24,6 @@ name: fd-bootstrap (Developer machines)
 on:
   workflow_dispatch:
     inputs:
-      # Die Defaults gelten ausschließlich für workflow_dispatch. Der push-Trigger
-      # setzt keine inputs, dort bleibt jeder Wert leer (kein Image-Build, kein
-      # Neustart); die Bedingungen unten prüfen deshalb nur auf nicht-leere Werte.
       build_image:
         description: "Rebuild and push the fd-dev-full image before deploying. Default: true - fd-status.sh and fd-welcome.sh live in the image, not in the manifest, so a restarted container only shows the current scripts after a fresh build."
         required: false
@@ -67,16 +64,6 @@ on:
         required: false
         type: string
         default: "16Gi"
-  push:
-    branches:
-      - dev
-    paths:
-      - ".squad/team.md"
-      - ".github/workflows/fd-bootstrap/**"
-      - ".github/workflows/fd-bootstrap.yml"
-      - "scripts/copilot-environment.mjs"
-      - "scripts/copilot-provider.mjs"
-      - "scripts/platform-shared.mjs"
 
 permissions:
   contents: read
@@ -223,18 +210,11 @@ jobs:
         name: Decide whether the image must be rebuilt
         env:
           BUILD_REQUESTED: ${{ inputs.build_image }}
-          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
           build=false
           if [ "${BUILD_REQUESTED}" = "true" ]; then
             build=true
-          elif [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            if [ -z "${BEFORE_SHA}" ] || [ -z "${BEFORE_SHA//0/}" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-              build=true
-            elif ! git diff --quiet "${BEFORE_SHA}" "${GITHUB_SHA}" -- "${BOOTSTRAP_DIR}/docker-dev-full" scripts/copilot-environment.mjs scripts/copilot-provider.mjs scripts/platform-shared.mjs; then
-              build=true
-            fi
           fi
           echo "built=${build}" >> "${GITHUB_OUTPUT}"
 

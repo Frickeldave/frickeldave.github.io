@@ -2,9 +2,8 @@ name: fd-configure (Sync all label namespaces)
 
 # Was dieser Workflow tut
 # Einzige Quelle der Wahrheit für jedes Label, das dieses Repo verwaltet:
-# * statische Namespaces: `go:*`, `release:*` (nur der PR-Schalter `release:yes` /
-# `release:no`), `type:*`, `priority:*`, die aussagekräftigen Labels `bug` /
-# `feedback` und das Basis-Triage-Label `squad`;
+# * statische Namespaces: `go:*`, `type:*`, `priority:*`, die aussagekräftigen
+# Labels `bug` / `feedback` und das Basis-Triage-Label `squad`;
 # * Mitglieder-Namespaces: `squad:<member>` für jede Roster-Zeile (Scribe
 # ausgenommen) plus `squad:copilot`, solange ein Coding Agent im Team ist.
 # Der Roster wird aus `.squad/team.md` gelesen; der Lauf schlägt laut fehl, wenn die
@@ -20,9 +19,7 @@ name: fd-configure (Sync all label namespaces)
 # dauerhaften Risiko auseinanderlaufender Kopien. Jener Workflow ist stillgelegt, damit
 # „wer besitzt Label X" genau eine Antwort hat. `squad-label-enforce.yml` ist
 # unberührt — es erzwingt die Exklusivität von `go:` / `type:` / `priority:`
-# auf Issues und erzeugt selbst keine Labels. Der Namespace `release:` gehört
-# seit dem Release-Gate dem PR-Schalter (siehe `fd-pr-release-label.yml`) und wird
-# von `squad-label-enforce.yml` nicht mehr angefasst.
+# auf Issues und erzeugt selbst keine Labels.
 #
 # Farbstabilität der Mitglieder (warum Farben nicht wandern)
 # Die Farben von `squad:<member>` werden deterministisch abgeleitet: Der Slug-Hash
@@ -223,14 +220,6 @@ jobs:
               { name: 'go:yes', color: '0E8A16', description: 'Ready to implement' },
             ];
 
-            // PR-Schalter des Release-Gates (fd-pr-release-label): genau eines der
-            // beiden Labels pro Pull Request gegen `dev`. Der Namespace `release:`
-            // gehört ausschließlich diesem Schalter — Issue-Ziel-Labels gibt es nicht mehr.
-            const RELEASE_LABELS = [
-              { name: 'release:yes', color: '0E8A16', description: 'Neue Version, dev-Release beim Deploy' },
-              { name: 'release:no', color: 'BFD4F2', description: 'Version bleibt unverändert' },
-            ];
-
             const TYPE_LABELS = [
               { name: 'type:feature', color: 'DDD1F2', description: 'New capability' },
               { name: 'type:bug', color: 'FF0422', description: 'Something broken' },
@@ -275,7 +264,6 @@ jobs:
 
             labels.push(
               ...GO_LABELS,
-              ...RELEASE_LABELS,
               ...TYPE_LABELS,
               ...PRIORITY_LABELS,
               ...SIGNAL_LABELS

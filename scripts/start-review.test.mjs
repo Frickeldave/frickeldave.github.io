@@ -100,8 +100,8 @@ testEach([
       if (args[0] === 'rev-parse' && args[1] === '--verify')
         return { ...success(), status: scenario.remoteHead || scenario.missingHead ? 1 : 0 };
       if (args[0] === 'ls-remote') return { ...success(), status: scenario.missingHead ? 2 : 0 };
-      if (operation === 'fetch origin dev') return success();
-      if (operation === 'show origin/dev:.github/prompts/startreview.prompt.md')
+      if (operation === 'fetch origin main') return success();
+      if (operation === 'show origin/main:.github/prompts/startreview.prompt.md')
         return success('# trusted prompt\n');
       if (args[0] === 'fetch' && scenario.remoteHead) return success();
       if (args[0] === 'branch' && scenario.remoteHead) {
@@ -419,7 +419,7 @@ test('findReadyPrForIssueSession returns the single ready PR linked to the sessi
   );
 });
 
-test('exportTrustedReviewPrompt writes the origin/dev prompt and the launcher prompt points to it', () => {
+test('exportTrustedReviewPrompt writes the origin/main prompt and the launcher prompt points to it', () => {
   const calls = [];
   const ctx = { canonicalRefName: 'PR_999' };
   const target = exportTrustedReviewPrompt(ctx, '/repo', {
@@ -429,7 +429,7 @@ test('exportTrustedReviewPrompt writes the origin/dev prompt and the launcher pr
     },
   });
   assert.match(target, /PR_999.startreview\.prompt\.md$/);
-  assert.ok(calls.some((c) => c.startsWith('show origin/dev:')));
+  assert.ok(calls.some((c) => c.startsWith('show origin/main:')));
   const prompt = buildInitialCopilotPrompt(
     { reviewPromptPath: target, requestedId: 999, canonicalName: 'x', tmuxSessionName: 'IS1' },
     ''

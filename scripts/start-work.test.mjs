@@ -30,7 +30,7 @@ const {
   buildCopilotArgs,
   buildCopilotChildEnv,
   createPortEnvironment,
-  ensureDevBaseBranchAvailable,
+  ensureBaseBranchAvailable,
   ensureBranchReadyForWorktree,
   ensureDependenciesReady,
   formatActiveIssueTimestamp,
@@ -99,7 +99,7 @@ test('ensureDependenciesReady fails when husky does not produce the hooks', () =
   );
 });
 
-test('issue branch selection uses the issue slug and dev instead of the repository default branch', () => {
+test('issue branch selection uses the issue slug and main instead of the repository default branch', () => {
   vi.mocked(spawnSync).mockReturnValue({
     status: 0,
     stdout: 'refs/remotes/origin/develop',
@@ -110,7 +110,7 @@ test('issue branch selection uses the issue slug and dev instead of the reposito
       resolveBranchContext({ issueId: 113, branchSlug: 'refinement' }, '/tmp/project'),
       {
         branchName: 'feat/issue-113-refinement',
-        baseBranch: 'dev',
+        baseBranch: 'main',
         prNumber: null,
       }
     );
@@ -374,7 +374,7 @@ test('main does not assign the selected issue when the issue gate fails', async 
 });
 
 testEach([
-  { name: 'stops before every mutation when dev is unavailable', missingDev: true },
+  { name: 'stops before every mutation when main is unavailable', missingMain: true },
   { name: 'creates a branch, draft PR and worktree', create: true },
   { name: 'reuses a PR and worktree and deduplicates eligible reviewers' },
   { name: 'skips reviewers already requested', alreadyRequested: true },
@@ -469,7 +469,7 @@ testEach([
       if (args[0] === 'rev-parse' && args[1] === '--verify') {
         return {
           status:
-            (scenario.missingDev && args.at(-1).endsWith('/dev')) ||
+            (scenario.missingMain && args.at(-1).endsWith('/main')) ||
             (args.at(-1).endsWith(branchName) && !localBranchReady)
               ? 1
               : 0,
@@ -480,10 +480,10 @@ testEach([
       if (args[0] === 'ls-remote') {
         return { status: 2, stdout: '', stderr: '' };
       }
-      if (operation === 'fetch origin dev') {
+      if (operation === 'fetch origin main') {
         return success();
       }
-      if (operation === `branch ${branchName} refs/remotes/origin/dev`) {
+      if (operation === `branch ${branchName} refs/remotes/origin/main`) {
         localBranchReady = true;
         return success();
       }
@@ -554,7 +554,7 @@ testEach([
       }
       if (args[0] === 'pr' && args[1] === 'create') {
         assert.ok(args.includes('--draft'));
-        assert.equal(args[args.indexOf('--base') + 1], 'dev');
+        assert.equal(args[args.indexOf('--base') + 1], 'main');
         prReady = true;
         return scenario.racedPr
           ? { status: 1, stdout: '', stderr: 'PR already exists' }
@@ -618,8 +618,8 @@ testEach([
 
   try {
     process.argv = ['node', '/tmp/start-work.mjs', 'IS_113'];
-    if (scenario.missingDev) {
-      await assert.rejects(main(), /Dev-first policy violation/);
+    if (scenario.missingMain) {
+      await assert.rejects(main(), /Base branch policy violation/);
       assert.equal(vi.mocked(spawn).mock.calls.length, 0);
       assert.ok(
         vi
@@ -1037,7 +1037,7 @@ test('runGateThenAssignAndResolveBranch assigns and resolves the branch only aft
     },
     resolveBranch: (ctx, root) => {
       calls.push(['resolveBranch', ctx, root]);
-      return { branchName: 'feat/issue-623-example', baseBranch: 'dev', prNumber: null };
+      return { branchName: 'feat/issue-623-example', baseBranch: 'main', prNumber: null };
     },
   });
 
@@ -1047,30 +1047,30 @@ test('runGateThenAssignAndResolveBranch assigns and resolves the branch only aft
   );
   assert.deepEqual(result, {
     branchName: 'feat/issue-623-example',
-    baseBranch: 'dev',
+    baseBranch: 'main',
     prNumber: null,
   });
 });
 
-test('runGateThenAssignAndResolveBranch does not assign when dev is unavailable', async () => {
+test('runGateThenAssignAndResolveBranch does not assign when main is unavailable', async () => {
   const calls = [];
   await assert.rejects(
     () =>
       runGateThenAssignAndResolveBranch({ requestedType: 'issue', issueId: 623 }, '/repo', null, {
         validateGate: async () => calls.push('gate'),
         resolveBranch: (context, root) => {
-          calls.push('dev');
+          calls.push('main');
           return resolveBranchContext(context, root, {
-            ensureDevBaseAvailable: () => {
-              throw new Error('Dev-first policy violation: base branch "dev" is unavailable');
+            ensureBaseAvailable: () => {
+              throw new Error('Base branch policy violation: base branch "main" is unavailable');
             },
           });
         },
         assign: () => calls.push('assign'),
       }),
-    /Dev-first policy violation/
+    /Base branch policy violation/
   );
-  assert.deepEqual(calls, ['gate', 'dev']);
+  assert.deepEqual(calls, ['gate', 'main']);
 });
 
 test('runGateThenAssignAndResolveBranch causes no assignment or branch resolution when the gate fails', async () => {
@@ -1088,7 +1088,7 @@ test('runGateThenAssignAndResolveBranch causes no assignment or branch resolutio
         },
         resolveBranch: (ctx, root) => {
           calls.push(['resolveBranch', ctx, root]);
-          return { branchName: 'should-not-be-created', baseBranch: 'dev', prNumber: null };
+          return { branchName: 'should-not-be-created', baseBranch: 'main', prNumber: null };
         },
       }),
     /project status is "Backlog"/
@@ -1097,13 +1097,13 @@ test('runGateThenAssignAndResolveBranch causes no assignment or branch resolutio
   assert.deepEqual(calls, [], 'no assignment or branch/PR/worktree side effect must occur');
 });
 
-test('resolveBranchContext hardcodes "dev" as the base branch for new feature branches', () => {
+test('resolveBranchContext hardcodes "main" as the base branch for new feature branches', () => {
   const ensureCalls = [];
   const branchContext = resolveBranchContext(
     { requestedType: 'issue', issueId: 623, branchSlug: 'example-feature' },
     '/repo',
     {
-      ensureDevBaseAvailable: (repoRoot, baseBranch) => {
+      ensureBaseAvailable: (repoRoot, baseBranch) => {
         ensureCalls.push([repoRoot, baseBranch]);
       },
     }
@@ -1111,29 +1111,29 @@ test('resolveBranchContext hardcodes "dev" as the base branch for new feature br
 
   assert.deepEqual(branchContext, {
     branchName: 'feat/issue-623-example-feature',
-    baseBranch: 'dev',
+    baseBranch: 'main',
     prNumber: null,
   });
-  assert.deepEqual(ensureCalls, [['/repo', 'dev']]);
+  assert.deepEqual(ensureCalls, [['/repo', 'main']]);
 });
 
-test('resolveBranchContext fails closed before any side effect when "dev" is unavailable', () => {
+test('resolveBranchContext fails closed before any side effect when "main" is unavailable', () => {
   assert.throws(
     () =>
       resolveBranchContext(
         { requestedType: 'issue', issueId: 623, branchSlug: 'example-feature' },
         '/repo',
         {
-          ensureDevBaseAvailable: () => {
-            throw new Error('Dev-first policy violation: base branch "dev" is unavailable');
+          ensureBaseAvailable: () => {
+            throw new Error('Base branch policy violation: base branch "main" is unavailable');
           },
         }
       ),
-    /Dev-first policy violation/
+    /Base branch policy violation/
   );
 });
 
-test('resolveBranchContext keeps using the existing PR baseRefName for PR-mode review (unaffected by dev-first policy)', () => {
+test('resolveBranchContext keeps using the existing PR baseRefName for PR-mode review (unaffected by main-based policy)', () => {
   const branchContext = resolveBranchContext(
     {
       requestedType: 'pr',
@@ -1147,22 +1147,22 @@ test('resolveBranchContext keeps using the existing PR baseRefName for PR-mode r
   assert.equal(branchContext.baseBranch, 'main');
 });
 
-test('ensureDevBaseBranchAvailable throws a clear, fail-closed error when "dev" cannot be resolved locally or on origin', () => {
+test('ensureBaseBranchAvailable throws a clear, fail-closed error when "main" cannot be resolved locally or on origin', () => {
   assert.throws(
     () =>
-      ensureDevBaseBranchAvailable('/repo', 'dev', {
+      ensureBaseBranchAvailable('/repo', 'main', {
         resolveRef: () => {
-          throw new Error('Could not resolve the default/base branch "dev" locally or on origin.');
+          throw new Error('Could not resolve the default/base branch "main" locally or on origin.');
         },
       }),
-    /Dev-first policy violation.*unavailable locally and on origin/s
+    /Base branch policy violation.*unavailable locally and on origin/s
   );
 });
 
-test('ensureDevBaseBranchAvailable succeeds silently when "dev" resolves', () => {
+test('ensureBaseBranchAvailable succeeds silently when "main" resolves', () => {
   assert.doesNotThrow(() =>
-    ensureDevBaseBranchAvailable('/repo', 'dev', {
-      resolveRef: () => 'refs/remotes/origin/dev',
+    ensureBaseBranchAvailable('/repo', 'main', {
+      resolveRef: () => 'refs/remotes/origin/main',
     })
   );
 });

@@ -12,7 +12,7 @@ import {
   parseIssueRefToken,
   resolveBranchContext,
   runReqEng,
-  syncReusedWorktreeWithDev,
+  syncReusedWorktreeWithMain,
 } from './start-reqeng.mjs';
 
 const PRE_PUSH_HOOK_URL = new URL('../.husky/pre-push-validate.js', import.meta.url);
@@ -126,13 +126,13 @@ test('runReqEng resolves the issue, prepares the worktree, and launches the prep
   ]);
 });
 
-test('syncReusedWorktreeWithDev merges origin/dev into a clean, outdated worktree', () => {
+test('syncReusedWorktreeWithMain merges origin/main into a clean, outdated worktree', () => {
   const root = mkdtempSync(join(tmpdir(), 'reqeng-sync-'));
   const git = (cwd, ...args) =>
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd });
   const origin = join(root, 'origin');
   const clone = join(root, 'clone');
-  git(root, 'init', '-q', '-b', 'dev', origin);
+  git(root, 'init', '-q', '-b', 'main', origin);
   writeFileSync(join(origin, 'a.txt'), '1');
   git(origin, 'add', '.');
   git(origin, 'commit', '-q', '-m', 'init');
@@ -142,7 +142,7 @@ test('syncReusedWorktreeWithDev merges origin/dev into a clean, outdated worktre
   git(origin, 'add', '.');
   git(origin, 'commit', '-q', '-m', 'second');
 
-  syncReusedWorktreeWithDev(clone);
+  syncReusedWorktreeWithMain(clone);
 
   assert.equal(readFileSync(join(clone, 'b.txt'), 'utf8'), 'new');
 });

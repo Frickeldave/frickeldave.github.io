@@ -426,20 +426,20 @@ function isTmuxAvailable() {
 }
 
 /**
- * Der Review-Prompt kommt von origin/dev, nicht vom PR-Branch: der PR kann
+ * Der Review-Prompt kommt von origin/main, nicht vom PR-Branch: der PR kann
  * älter sein als der aktuelle Prompt (oder ihn ändern). Fällt auf die
  * Worktree-Kopie zurück.
  */
 function exportTrustedReviewPrompt(issueContext, repoRoot, { run = runCommand } = {}) {
-  run('git', ['fetch', 'origin', 'dev'], {
+  run('git', ['fetch', 'origin', 'main'], {
     cwd: repoRoot,
     allowFailure: true,
-    description: 'fetching origin/dev for the review prompt',
+    description: 'fetching origin/main for the review prompt',
   });
-  const shown = run('git', ['show', `origin/dev:${WORKFLOW_PROMPT_RELATIVE_PATH}`], {
+  const shown = run('git', ['show', `origin/main:${WORKFLOW_PROMPT_RELATIVE_PATH}`], {
     cwd: repoRoot,
     allowFailure: true,
-    description: 'reading the review prompt from origin/dev',
+    description: 'reading the review prompt from origin/main',
   });
   if (shown.status !== 0 || !String(shown.stdout ?? '').trim()) {
     return null;

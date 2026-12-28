@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
  * Das frühere Schema `squad/<issue>-<type>` ist bewusst entfallen.
  */
 
-export const DEFAULT_BASE_BRANCH = 'dev';
+export const DEFAULT_BASE_BRANCH = 'main';
 const ISSUE_TYPE_SLUGS = ['feature', 'bug', 'task', 'docs', 'chore', 'spike', 'epic'];
 
 /**

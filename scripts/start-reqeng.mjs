@@ -702,7 +702,7 @@ async function resolveWorktreeContext(issueContext, repoRoot, branchContext) {
 
   ensureWorktreeBranch(worktreePath, branchContext.branchName);
   if (existingWorktree) {
-    syncReusedWorktreeWithDev(worktreePath);
+    syncReusedWorktreeWithMain(worktreePath);
   }
 
   return {
@@ -867,18 +867,18 @@ function ensureWorktreeBranch(worktreePath, branchName) {
 }
 
 /**
- * Ein wiederverwendeter Worktree kann hinter `origin/dev` zurückliegen und dann
- * veraltete Prompts und Doku enthalten. `origin/dev` dann mergen, solange er
+ * Ein wiederverwendeter Worktree kann hinter `origin/main` zurückliegen und dann
+ * veraltete Prompts und Doku enthalten. `origin/main` dann mergen, solange er
  * sauber ist; den Ablauf nie abbrechen, nur warnen.
  */
-export function syncReusedWorktreeWithDev(worktreePath) {
+export function syncReusedWorktreeWithMain(worktreePath) {
   const git = (args, description) =>
     runCommand('git', ['-C', worktreePath, ...args], { allowFailure: true, description });
 
-  git(['fetch', 'origin', 'dev'], `fetching origin/dev for ${worktreePath}`);
+  git(['fetch', 'origin', 'main'], `fetching origin/main for ${worktreePath}`);
   const behind = git(
-    ['rev-list', '--count', 'HEAD..origin/dev'],
-    `checking whether ${worktreePath} is behind origin/dev`
+    ['rev-list', '--count', 'HEAD..origin/main'],
+    `checking whether ${worktreePath} is behind origin/main`
   );
   if (behind.status !== 0 || Number.parseInt(behind.stdout.trim(), 10) === 0) {
     return;
@@ -887,23 +887,23 @@ export function syncReusedWorktreeWithDev(worktreePath) {
   const dirty = git(['status', '--porcelain'], `checking ${worktreePath} for local changes`);
   if (dirty.status !== 0 || dirty.stdout.trim() !== '') {
     console.warn(
-      `Worktree ${worktreePath} is behind origin/dev but has local changes; not updating.`
+      `Worktree ${worktreePath} is behind origin/main but has local changes; not updating.`
     );
     return;
   }
 
   const merge = git(
-    ['merge', '--no-edit', 'origin/dev'],
-    `merging origin/dev into ${worktreePath}`
+    ['merge', '--no-edit', 'origin/main'],
+    `merging origin/main into ${worktreePath}`
   );
   if (merge.status !== 0) {
     git(['merge', '--abort'], `aborting merge in ${worktreePath}`);
     console.warn(
-      `Worktree ${worktreePath} could not be updated from origin/dev (conflicts); prompts and docs may be outdated.`
+      `Worktree ${worktreePath} could not be updated from origin/main (conflicts); prompts and docs may be outdated.`
     );
     return;
   }
-  console.log(`Updated worktree ${worktreePath} with origin/dev.`);
+  console.log(`Updated worktree ${worktreePath} with origin/main.`);
 }
 
 function ensureGitWorktreeSupport(repoRoot) {
