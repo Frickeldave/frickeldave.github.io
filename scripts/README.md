@@ -6,7 +6,7 @@ Release, Projekt-Board und Übersetzung ab.
 
 Fast jedes Skript lässt sich über ein npm-Skript aufrufen. Wo es kein npm-Skript gibt, steht der
 direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten: Git, GitHub CLI
-(`gh`), optional `tmux` und `kubectl` (nur Bootstrap).
+(`gh`) und optional `tmux`.
 
 ## Inhaltsverzeichnis
 
@@ -17,7 +17,6 @@ direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten:
 - [Gemeinsame Module](#gemeinsame-module)
 - [Projekt-Board synchronisieren](#projekt-board-synchronisieren)
 - [Übersetzung von Inhalten](#übersetzung-von-inhalten)
-- [Runner-Bootstrap](#runner-bootstrap)
 - [Tests](#tests)
 - [Hinweise](#hinweise)
 
@@ -29,13 +28,11 @@ direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten:
 | `scad:render`     | `build-scad.mjs`                 | 3D-Modelle rendern                           |
 | `prose-install`   | `prose-install.mjs`              | Vale und Styles installieren                 |
 | `prose`           | `prose-check.mjs`                | Prosa mit Vale prüfen                        |
-| `bootstrap`       | `bootstrap/bootstrap.mjs`        | Self-hosted Runner bootstrappen              |
-| `test:bootstrap`  | `bootstrap/bootstrap.test.mjs`   | Tests des Bootstrap-Skripts                  |
 | `start-work`      | `start-work.mjs`                 | Issue-Branch, Worktree und Draft-PR          |
 | `start-reqeng`    | `start-reqeng.mjs`               | Requirement-Engineering-Session              |
 | `start-review`    | `start-review.mjs`               | Review-Worktree für einen PR                 |
 | `versionbump`     | `versionbump.mjs`                | Version und Changelog anheben                |
-| `test:scripts`    | `*.test.mjs`                     | Tests der Start-Flow- und Release-Skripte    |
+| `test:scripts`    | `*.test.mjs`                     | Tests der Skripte und Workflows         |
 
 `postinstall` besteht aus `npm run prose-install && npm run scad:install`, damit nach `npm install`
 sowohl Vale als auch OpenSCAD bereitstehen.
@@ -248,50 +245,10 @@ Vorlage. Unterstützte Zielsprachen stehen im Skript (`de`, `kl` als Beispiel f�
 Sprache). Das Skript ist **kein** npm-Skript — es wird direkt mit `node` aufgerufen. Die `.env` wird
 nie eingecheckt.
 
-## Runner-Bootstrap
-
-### `bootstrap/`
-
-```powershell
-$env:GITHUB_PAT = "ghp_xxxxx"
-$env:GITHUB_USERNAME = "<github-username>"
-.\scripts\bootstrap\bootstrap.ps1
-```
-
-```bash
-npm run bootstrap
-node scripts/bootstrap/bootstrap.mjs
-```
-
-Bootstrap für den GitHub-Actions-Self-hosted-Runner in Kubernetes: Namespace, Images, Secrets, RBAC
-und das Runner-Deployment. Alle projektspezifischen Werte stehen in `bootstrap/bootstrap.json` — es
-gibt bewusst keine eingebauten Defaults für Namespace oder Repository. Fehlt ein Pflichtwert, bricht
-das Skript mit einer klaren Meldung ab.
-
-| Datei                            | Zweck                                                        |
-| -------------------------------- | ------------------------------------------------------------ |
-| `bootstrap/bootstrap.mjs`        | Node-Implementierung, aufgerufen über `npm run bootstrap`    |
-| `bootstrap/bootstrap.ps1`        | Windows-Wrapper, installiert Node.js bei Bedarf              |
-| `bootstrap/bootstrap.json`       | einzige Quelle für projektspezifische Werte                  |
-| `bootstrap/bootstrap.md`         | ausführliche Ablaufbeschreibung                              |
-| `bootstrap/README.md`            | Paketdokumentation und Übernahme in andere Projekte          |
-| `bootstrap/bootstrap.test.mjs`   | Tests, ausgeführt über `npm run test:bootstrap`              |
-| `bootstrap/docker-dev-base/`     | Basis-Image mit Node, Git, gh und Copilot CLI                |
-| `bootstrap/docker-dev-ghrunner/` | Runner-Image für die self-hosted Runner                      |
-| `bootstrap/docker-dev-kaniko/`   | Kaniko-Build-Image, genutzt von `fd-bootstrap.yml`           |
-| `bootstrap/k8s/`                 | Namespace, RBAC, Runner-Deployment und Secrets               |
-
-Der Workflow `.github/workflows/fd-bootstrap.yml` baut die Dev-Images und legt bei Bedarf
-Entwicklungsmaschinen an. Details stehen in `bootstrap/README.md`.
-
 ## Tests
 
-- `npm run test:scripts` — Tests der Start-Flow- und Release-Skripte:
-  `start-work.test.mjs`, `start-reqeng.test.mjs`, `start-review.test.mjs`, `start-flow-flags.test.mjs`,
-  `flow-shared.test.mjs`, `platform-shared.test.mjs`, `copilot-environment.test.mjs`,
-  `ensure-issue-branch.test.mjs`, `versionbump.test.mjs`. Der Lauf braucht
+- `npm run test:scripts` — Tests der Start-Flow-, Release- und Workflow-Skripte. Der Lauf braucht
   `--experimental-test-module-mocks`.
-- `npm run test:bootstrap` — Tests des Bootstrap-Skripts.
 - `test-mock-support.mjs` — Adapter, der die für vitest geschriebenen Tests auf `node --test`
   lauffähig macht (`vi.fn`, `vi.spyOn`, `vi.stubEnv`, `expect`-Teilmenge).
 
