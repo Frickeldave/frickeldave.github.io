@@ -46,8 +46,6 @@ name: fd-configure (Sync all label namespaces)
 # * Kein `setup-node`-Step: `actions/github-script` läuft mit der Node-Runtime des
 # Runners, und hier wird kein weiterer Node-Code ausgeführt.
 #
-# Runner: selbstgehostet, Label `fd` (siehe scripts/bootstrap/README.md).
-
 on:
   push:
     # `.squad/team.md` ist die Roster-Quelle für die `squad:<member>`-Labels, und die
@@ -75,7 +73,7 @@ permissions:
 jobs:
   sync-labels:
     name: Sync label namespaces
-    runs-on: [self-hosted, fd]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 

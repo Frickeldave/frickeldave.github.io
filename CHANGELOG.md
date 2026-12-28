@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Sämtliche Website-Workflows laufen auf GitHub-gehosteten `ubuntu-latest`-Runnern. `fd-ci`
+  installiert die Playwright-Browser und Systemabhängigkeiten für die e2e-Tests nun explizit im Job.
 - Die Website-Automation ist vollständig auf `main` umgestellt: Issue-Branches und Pull Requests
   basieren auf `main`, und jeder Push dorthin startet `fd-deploy-prd`. Das Deployment wartet auf
   den erfolgreichen `fd-ci`-Lauf mit derselben Commit-SHA; Build und Release verwenden diesen Stand.
@@ -34,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- Die Bootstrap-Automation für Self-hosted-Runner und Developer-Maschinen ist einschließlich Workflow,
+  Images, Kubernetes-Manifesten, Skripten und npm-Kommandos entfernt.
 - Die Dev-Deployment-, Promotion- und Release-Label-Jobs sowie ihre Hilfsskripte sind entfernt.
   Der bisherige `dev`-Stand ist in `main` gemergt; die alte Dev-Umgebung wird neu aufgebaut.
 - Der Podcast-Sync ist vollständig entfernt: Workflow, Update- und Metadatenskripte,

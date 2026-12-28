@@ -108,9 +108,9 @@ If a gate fails, stop without further preparation and report the concrete reason
    Acceptance criteria, Scope / Out of scope, Affected components, `### Clarifications / Decisions`,
    `### Implementation plan`), the requirement hand-off comment when one exists, worktree path, branch,
    port information and — if one exists — the PR number. No role-play, no simulated results, no
-   implementation by you. Remind the member of the light validation commands that must run in the dev pod
-   (`npm run lint:check`, `npm run format:check`, `npm run prose`, `npm run test:bootstrap`) and that the
-   production build and the e2e suite are deliberately not part of the dev-pod flow: `fd-ci` runs and
+   implementation by you. Remind the member of the light validation commands
+   (`npm run lint:check`, `npm run format:check`, `npm run prose`, `npm run test:scripts`) and that the
+   production build and the e2e suite are deliberately not part of the local flow: `fd-ci` runs and
    verifies them after the push, and the start flow does not wait for that run locally. Also remind of the
    `CHANGELOG.md` duty from `.squad/decisions.md`: an entry under `## [Unreleased]` referencing the issue
    as `(#<id>)`.
@@ -137,8 +137,8 @@ If a gate fails, stop without further preparation and report the concrete reason
 - [ ] Worktree `<ProjectName>_IS_<id>` on a `main`-based issue branch; PR (if used) targets `main`
 - [ ] Implementation dispatched to a real Squad member (name in the dispatch log), not done by me
 - [ ] Validation commands run and reported: the light checks `lint:check`, `format:check`, `prose` and
-      `test:bootstrap` in the dev pod; production build and e2e are verified by the `fd-ci` run after the
-      push, not locally; `CHANGELOG.md` entry added when code or site behaviour changed
+      `test:scripts` locally; production build and e2e are verified by the `fd-ci` run after the push,
+      not locally; `CHANGELOG.md` entry added when code or site behaviour changed
 - [ ] Scribe finalization succeeded, `.squad/decisions.md` committed
 - [ ] Issue comment with changes, validation and commit/branch reference posted; issue left open
 

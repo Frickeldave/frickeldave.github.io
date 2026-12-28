@@ -64,7 +64,7 @@ Metadata of a linked issue is context only.
    never implement fixes silently.
 4. Run focused validation only when the applicable safety gates pass, without recomputing ports. The
    project's validation commands are `npm run lint:check`, `npm run format:check`, `npm run prose`,
-   `npm run build` and `npm run test:bootstrap`. Report blocked or skipped checks honestly.
+   `npm run build` and `npm run test:scripts`. Report blocked or skipped checks honestly.
 5. Present findings and reviewer verdict first, then assumptions and validation. Document review results in
    the PR and in a uniquely linked issue when authorised; never change issue labels, status or assignment
    just to perform a review. Respect the existing stricter review/rejection gates for rework

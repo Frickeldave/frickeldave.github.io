@@ -56,10 +56,10 @@ auszulösen:
 gh workflow run fd-deploy-prd.yml --ref main -f dry_run=true
 ```
 
-## Developer-Maschinen
+## GitHub-gehostete Runner
 
-`fd-bootstrap` wird ausschließlich manuell über `workflow_dispatch` gestartet. Pushes
-auf Branches lösen weder Image-Builds noch Änderungen an Developer-Maschinen aus.
+Alle Workflows verwenden `ubuntu-latest`. Die ehemalige Bootstrap-Automation für
+Self-hosted-Runner und Developer-Maschinen ist entfernt.
 
 ## Rollback
 
