@@ -18,7 +18,7 @@
 | Dokument | Pfad | Relevanz |
 |----------|------|----------|
 | **Commit-Messages** | `docs/12-dev-messages.md` | 🟡 Conventional Commits, commitlint-Konfiguration |
-| **Branch-Naming-Strategie** | `docs/13-dev-branch-naming-strategy.md` | 🟡 Branch-Typen, Namenskonvention |
+| **Branch-Naming-Strategie** | `.github/skills/git-workflow/SKILL.md` | 🟡 Branch-Typen, Namenskonvention |
 | **Bild-Handling** | `docs/16-write-image-handling.md` | 🟡 Asset-Pfad-Logik (`src/assets/` vs `public/`) |
 | **Projektstruktur** | `docs/15-write-structure.md` | 🟡 `src/lib/`, `scripts/`, `public/data/`-Struktur |
 | **Design-System** | `docs/20-arch-design-system.md` | 🔵 Button-Komponente (`Button.astro`) Props und Varianten |

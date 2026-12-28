@@ -39,7 +39,7 @@ Home Assistant zusammen:
 - Bestände als Buchungen nachvollziehen.
 - Beschreibungen per KI vorschlagen lassen und erst nach bewusster Übernahme speichern.
 - Kunden und – nach bestätigtem Schnittstellenumfang – PayPal-Artikel und -Kunden verwalten.
-- Den Katalog für die Website exportieren. Veröffentlichen nach `dev` beziehungsweise `prod` und der
+- Den Katalog für die Website exportieren. Das Veröffentlichen auf konfigurierte Branches und der
   Katalogimport kommen aus der Erweiterung `frickeldave_store_syncfd`.
 
 Der Betrieb muss auf Home Assistant Container funktionieren: ohne Supervisor, ohne Add-on und ohne
@@ -58,10 +58,10 @@ flowchart LR
   api --> deepseek[DeepSeek<br/>deepseek-flash]
   api --> paypal[PayPal Business API]
   api --> export[Website-Export<br/>JSON + Bilder]
-  api --> facade[StoreFacade<br/>CONTRACT_VERSION = 1]
+  api --> facade[StoreFacade<br/>CONTRACT_VERSION = 2]
   facade --> sync[Erweiterung<br/>frickeldave_store_syncfd]
-  sync -->|dev: Commit über Git-Data-API| website[Website-Repository]
-  sync -->|prod: Workflow fd-deploy-prd| deploy[Deployment]
+  sync -->|konfigurierter Branch: Commit über Git-Data-API| website[Website-Repository]
+  website -->|Push auf main nach fd-ci| deploy[Deployment]
 ```
 
 ### Integration und Verteilung
@@ -71,11 +71,13 @@ und genau einem Integrationsverzeichnis:
 
 | Integration     | Domain                     | Repository                                           | Version  |
 | --------------- | -------------------------- | ---------------------------------------------------- | -------- |
-| Basis           | `frickeldave_store`        | `Frickeldave/homeassistant-frickeldave-store`        | `0.2.11` |
-| Synchronisation | `frickeldave_store_syncfd` | `Frickeldave/homeassistant-frickeldave-store-syncfd` | `0.1.6`  |
+| Basis           | `frickeldave_store`        | `Frickeldave/homeassistant-frickeldave-store`        | `0.3.0`  |
+| Synchronisation | `frickeldave_store_syncfd` | `Frickeldave/homeassistant-frickeldave-store-syncfd` | `0.2.0`  |
 
 Basis 0.2.11 ist am 12.11.2026 erschienen und erklärt die https-Voraussetzung der Kamera
 ([Details](#bilder)); 0.2.10 brachte den `getUserMedia`-Pfad, 0.2.9 die Bilddrehung aus #322.
+Die aktuellen Versionen Basis 0.3.0 und Syncfd 0.2.0 stellen gemeinsam auf Contract 2 und
+dynamische Publish-Ziele um.
 
 - Basis: `custom_components/frickeldave_store/`.
 - Erweiterung: `custom_components/frickeldave_store_syncfd/`.
@@ -486,12 +488,12 @@ Felder. Beide Bedienelemente teilen denselben Sortierzustand.
 **Neues Produkt** und **Produkt bearbeiten** öffnen denselben Dialog mit vier Tabs in dieser
 Reihenfolge:
 
-| Tab          | Inhalt                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| Grunddaten   | Name, Kategorie, Preis, Größe, Tags, Sichtbarkeit und Personalisierbar                           |
-| Bilder       | Bildverwaltung: maximal zehn Bilder, Reihenfolge, Hauptbild, Löschen, Optimieren, Kameraaufnahme |
-| Beschreibung | Beschreibungsfeld, „Eigene Hinweise“ für die KI und „Beschreibung vorschlagen“                   |
-| Bestand      | Bestände je Lagerstätte und Buchungshistorie                                                     |
+| Tab          | Inhalt                                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| Grunddaten   | Name, Kategorie, Preis, Größe, Tags, Sichtbarkeit und Personalisierbar                                   |
+| Bilder       | Bildverwaltung: maximal zehn Bilder, Reihenfolge, Hauptbild, Löschen, Optimieren, Kameraaufnahme, Drehen |
+| Beschreibung | Beschreibungsfeld, „Eigene Hinweise“ für die KI und „Beschreibung vorschlagen“                           |
+| Bestand      | Bestände je Lagerstätte und Buchungshistorie                                                             |
 
 - Einen separaten Bilder-Dialog gibt es nicht mehr; die Bildverwaltung liegt vollständig im Tab
   **Bilder**. Einen separaten **Bestand**-Button in der Produktkarte gibt es ebenfalls nicht mehr.
@@ -603,6 +605,72 @@ unverändert. Zielgeräte sind die Android- und iOS-App von Home Assistant; die 
 auf echter Hardware, weil das Panel keinen Browser-Test hat. Die Aufnahme kommt mit Basis 0.2.10, die
 am 12.11.2026 erschienen ist und die Kamera-Korrektur enthält; 0.2.8 öffnete auf Android noch die Galerie.
 
+#### Drehen
+
+Jede Bildkarte im Tab **Bilder** trägt seit Basis 0.2.9 zwei Drehschaltflächen: **↺ 90°** dreht das
+Bild nach links, also gegen den Uhrzeigersinn, **↻ 90°** dreht es nach rechts, also im
+Uhrzeigersinn. Die Schaltflächen stehen im Bearbeitungsmodus zur Verfügung — beim Anlegen eines
+Produkts noch nicht — und sind deaktiviert, solange eine Bildaktion läuft oder das Bild animiert ist;
+der Tooltip nennt dann „Animierte Bilder lassen sich nicht drehen.“ Die Vorschau im Dialog zeigt das
+Ergebnis sofort; ein Neuladen der Seite, ein erneutes Öffnen des Dialogs oder ein Tabwechsel ist
+nicht nötig. Die Drehung wird mit dem Klick gespeichert, einen eigenen Speichern-Schritt gibt es
+dafür nicht. Als Bestätigung erscheint „Bild wurde um 90° nach links gedreht.“ beziehungsweise
+„… nach rechts …“.
+
+`POST /api/frickeldave_store/products/{artikelnummer}/images/{name}/rotate` erwartet
+`{"direction": "left"}` oder `{"direction": "right"}`. Die Antwort führt unter `result` den Zustand
+vor und nach der Drehung sowie eine deutsche Meldung; `degrees` ist `-90` für links und `90` für
+rechts, `images` enthält die aktualisierte Bildliste:
+
+```json
+{
+  "result": {
+    "name": "LAKBCD-03.jpg",
+    "direction": "left",
+    "degrees": -90,
+    "before": {"bytes": 285000, "width": 1600, "height": 1200,
+               "content_type": "image/jpeg", "oversized": false},
+    "after": {"bytes": 279000, "width": 1200, "height": 1600,
+              "content_type": "image/jpeg", "oversized": false},
+    "message": "Bild um 90° gegen den Uhrzeigersinn gedreht (1600×1200 → 1200×1600)."
+  }
+}
+```
+
+| Status | Code                 | Bedeutung                                                           |
+| ------ | -------------------- | ------------------------------------------------------------------- |
+| `400`  | `validation_error`   | `direction` fehlt oder ist ungültig, ebenso ein unzulässiger `name` |
+| `404`  | `not_found`          | Produkt oder Bild existiert nicht                                   |
+| `409`  | `image_animated`     | animiertes GIF oder WebP; die Datei bleibt unverändert              |
+| `400`  | `image_invalid`      | Datei ist kein lesbares Bild                                        |
+| `500`  | `pillow_missing`     | Pillow fehlt in der Installation                                    |
+| `500`  | `image_write_failed` | Lesen oder Schreiben schlug fehl; das Original bleibt               |
+| `401`  | `not_authenticated`  | Sitzung fehlt oder ist abgelaufen                                   |
+| `403`  | `forbidden`          | Rolle Produktpflege fehlt                                           |
+
+**Formate und Qualität.** Die Drehung behält das Format bei: JPEG bleibt JPEG mit Qualität 82 und
+progressivem Aufbau; WebP bleibt WebP mit Qualität 85 und erhaltener Transparenz; PNG bleibt
+verlustfrei und behält Alpha; ein statisches GIF bleibt GIF. EXIF- und ICC-Daten fallen in allen
+Formaten weg. Vor dem Drehen wendet die Integration die EXIF-Orientierung an, damit ein
+Hochformatfoto nicht quer erscheint. Animierte GIF- und WebP-Dateien lehnt die Route bewusst mit
+`409 image_animated` ab und lässt sie unverändert — eine Drehung würde nur das erste Einzelbild
+erfassen und die Animation zerstören.
+
+**Altbestand über 1600 px.** Bilder aus der Zeit vor der automatischen Verkleinerung können eine
+längere Kante als 1600 px haben. Beim Drehen verkleinert die Integration die lange Kante auf 1600 px
+und skaliert nie hoch. Die eingestellte Maximalgröße bleibt eine Warnschwelle und wird nicht als
+Zielgröße angewendet. Danach berechnet sie `oversized` neu; das Warndreieck im Panel verschwindet,
+sobald das gedrehte Bild innerhalb beider Schwellen liegt.
+
+**Byte-Identität.** Für JPEG und WebP gilt die Zusage „bereits passende Bilder bleiben byteweise
+unverändert“ nach einer Drehung nicht mehr: Beide Formate werden neu geschrieben. Ein PNG bleibt
+pixelidentisch, die Bytes können sich durch das erneute Schreiben trotzdem unterscheiden; die
+mittlere Abweichung je Farbkanal liegt bei höchstens 2 von 255.
+
+Vor dem Schreiben legt die Integration eine Original-Sicherung der Bilddatei an. Wo sie liegt und wie
+sie zurückgespielt wird, steht unter
+[Backup und Wiederherstellung](#backup-und-wiederherstellung).
+
 ### Katalogimport
 
 Der Katalogimport gehört seit Basis 0.2.0 zur Erweiterung `frickeldave_store_syncfd`. Solange diese
@@ -668,9 +736,14 @@ Das Löschen eines Bildes erzeugt deshalb nur einen `removed`-Eintrag. Verwenden
 dasselbe Foto, liegen die Dateien getrennt unter `images/<artikelnummer>/`; identische Bildinhalte
 sind kein Fehler.
 
-Der Export endet lokal. Den Transport übernimmt die Erweiterung `frickeldave_store_syncfd`: `dev`
-wird per Commit über die Git-Data-API geschrieben, `prod` über den Workflow `fd-deploy-prd`. Siehe
-[Veröffentlichen](#veröffentlichen) und
+**Drehen und Dateinamen.** Eine Drehung ändert den Dateinamen nicht: Das veröffentlichte Bild behält
+`{artikelnummer}-NN<suffix>`, also etwa `LAKBCD-03.jpg` oder `LAKBCD-03.webp`. Der
+Veröffentlichungsablauf sieht die Datei trotzdem als geändert an, weil sich ihr Inhalt geändert hat.
+Weder die Erweiterung `frickeldave_store_syncfd` noch der Website-Code brauchen dafür eine Anpassung.
+
+Der Export endet lokal. Den Transport übernimmt die Erweiterung `frickeldave_store_syncfd`:
+Sie vergleicht und committet auf dem in `publish_targets` ausgewählten Branch. Der Push löst die
+im Website-Repository konfigurierten Actions aus. Siehe [Veröffentlichen](#veröffentlichen) und
 [Synchronisation als eigene Integration](#synchronisation-als-eigene-integration).
 
 ## Veröffentlichen
@@ -681,33 +754,59 @@ Erweiterung `frickeldave_store_syncfd` (siehe
 Erweiterung existieren die folgenden Aktionen nicht.
 
 Seit Basis 0.2.1 sind die Buttons in diesem Fall vollständig ausgeblendet; 0.2.0 zeigte sie noch
-sichtbar und deaktiviert. Ist die Erweiterung registriert, aber noch kein Token hinterlegt, bleiben
-beide sichtbar, sind deaktiviert und nennen den Grund (siehe
+sichtbar und deaktiviert. Ist die Erweiterung registriert, aber noch nicht bereit, bleiben die
+Buttons ihrer konfigurierten Ziele sichtbar, sind deaktiviert und nennen den Grund (siehe
 [Verhalten ohne und mit Erweiterung](#verhalten-ohne-und-mit-erweiterung)).
 
-Mit installierter Erweiterung stehen für die Rolle **Anwendungsverwaltung** (`app_admin`) in der
-Topbar zwei Icon-Buttons neben **Aktualisieren**, **Katalog importieren** und **Produkt erstellen**:
+**Ziele konfigurieren.** Unter **Einstellungen → Geräte & Dienste → Frickeldave Store Sync**
+enthält das mehrzeilige Feld **Publish-Ziele** genau ein Ziel pro Zeile im Format
+`branch:anzeigename`:
 
-- **Nach dev veröffentlichen**: schreibt den Export per Commit über die Git-Data-API in das
-  Website-Repository `Frickeldave/frickeldave.github.io`.
-- **Nach prod veröffentlichen**: löst nach dem Commit den Workflow `fd-deploy-prd` aus. Das ist der
-  einzige Weg, auf dem `main` aktualisiert wird.
+```text
+main:Produktion
+```
 
-Beide Buttons tragen dasselbe Branch-Symbol und unterscheiden sich nur durch ein kleines Badge
-`dev` beziehungsweise `prd`. Screenreader-Text und Tooltip nennen weiterhin das Ziel: „Nach dev
-veröffentlichen“ und „Nach prod veröffentlichen“.
+Weitere Zeilen wie `preview:Preview` sind möglich. Branch-Namen müssen eindeutig sein; der
+Anzeigename darf höchstens 40 Zeichen lang sein. Die Vorgabe nach der Migration ist ausschließlich
+`main:Produktion`; ein früheres `dev`-Ziel wird nicht automatisch übernommen. Syncfd benötigt
+keine Workflow-Namen und keine Actions-Tokenberechtigung.
 
-Eine Karte **Website veröffentlichen** gibt es nicht mehr. Der Ablauf über den
-[Dry-Run](#dry-run)-Dialog bleibt unverändert: Beide Aktionen starten zuerst den Dry-Run;
-veröffentlicht wird erst nach Bestätigung. Nach Erfolg zeigt das Panel das Ziel, den Commit und ob
-ein Deployment ausgelöst wurde.
+**Buttons im Panel.** Mit installierter Erweiterung stehen für die Rolle **Anwendungsverwaltung**
+(`app_admin`) in der Topbar genau ein Icon-Button je konfiguriertem Ziel neben **Aktualisieren**,
+**Katalog importieren** und **Produkt erstellen**. Basis 0.3.0 und Syncfd 0.2.0 übertragen die Ziele
+über Contract 2 als `features.publish.panel_data.targets`; es gibt keine fest verdrahteten
+`dev`/`prod`-Buttons mehr. Alle Buttons tragen dasselbe Branch-Symbol und ein Badge aus den ersten
+bis zu drei Zeichen des Anzeigenamens. Screenreader-Text und Tooltip nennen Anzeigename und Branch,
+etwa „Nach Produktion veröffentlichen (main)“.
 
-Voraussetzung ist ein GitHub-Token im Options-Flow der Erweiterung unter **Einstellungen → Geräte &
-Dienste → Frickeldave Store Sync**; die nötigen Berechtigungen stehen unter
-[Token-Berechtigungen](#token-berechtigungen). Das Feld ist write-only; die Oberfläche zeigt nur
-**Token hinterlegt**.
+Eine Karte **Website veröffentlichen** gibt es nicht mehr. Jede Aktion startet zuerst den
+[Dry-Run](#dry-run)-Dialog; veröffentlicht wird erst nach Bestätigung. Nach Erfolg zeigt das Panel
+den Anzeigenamen, den Zielbranch, den Commit und ob der Push ein Deployment ausgelöst hat.
 
-### Produktions-Deploy ohne Versions-Bump
+Voraussetzung ist ein GitHub-Token im Options-Flow der Erweiterung; die nötigen Berechtigungen
+stehen unter [Token-Berechtigungen](#token-berechtigungen). Das Feld ist write-only; die Oberfläche
+zeigt nur **Token hinterlegt**.
+
+### Deployment nach dem Push
+
+Bericht, Vergleich und Commit verwenden immer denselben ausgewählten Branch. Bei `main:Produktion`
+committet Syncfd also direkt auf `main`. Der Push startet `fd-ci` und `fd-deploy-prd`; das Deployment
+wartet auf den erfolgreichen CI-Lauf mit genau derselben Commit-SHA und dispatcht keine zweite CI.
+Build und Release verwenden ebenfalls diese SHA. Auf anderen Branches laufen nur die dort jeweils
+konfigurierten Actions.
+
+Katalog- und Bildänderungen brauchen keinen Versions-Bump. Tag und GitHub-Release entstehen nur,
+wenn `package.json` höher steht als das letzte stabile Release. Ohne Dateiänderungen entstehen
+weder Commit noch Push oder Deployment. Manueller Dispatch und Dry-Run bleiben für Retries
+beziehungsweise Prüfungen erhalten; Details stehen unter
+[Versionierung und Release](../workflow/versionierung%20und%20release.md).
+
+### Historischer Katalog-Schnellweg (bis Website 1.0.15)
+
+> Die folgenden Absätze dokumentieren den ehemaligen Promotion-Weg `dev` → `main`. Er ist durch
+> direkte Commits auf den konfigurierten Zielbranch und Push-Deployment ersetzt und ist keine
+> aktuelle Anleitung.
+
 
 Ein Prod-Publish mit Katalog- und Produktbildänderungen braucht seit dem Katalog-Schnellweg keinen
 Versions-Bump mehr:
@@ -733,23 +832,11 @@ Versions-Bump mehr:
 Details zu beiden Gates, `force_deploy` und dem Rollback stehen unter
 [Versionierung und Release](../workflow/versionierung%20und%20release.md).
 
-### Fehler beim Veröffentlichen nach prod
+### Historische Dispatch-Fehler bis Erweiterung 0.1.6
 
-Meldet das Veröffentlichen nach prod „Repository … oder Branch nicht gefunden. Bitte Repository und
-Token prüfen.“, ist der Commit nach `dev` bereits geschrieben; fehlgeschlagen ist der
-Workflow-Dispatch, der `fd-deploy-prd` startet. Zwei Prüfungen klären die Ursache:
-
-1. **Options-Flow der Erweiterung** (**Einstellungen → Geräte & Dienste → Frickeldave Store Sync**):
-   Das Feld **Repository** muss `Frickeldave/frickeldave.github.io` enthalten, das Feld
-   **Prod-Workflow** den Dateinamen mit Endung, also `fd-deploy-prd.yml` und nicht nur
-   `fd-deploy-prd`. Der Zielbranch für prod ist `main` (`prod_branch`).
-2. **Fine-grained Token:** Auf `Frickeldave/frickeldave.github.io` muss **Actions: Read and write**
-   am hinterlegten Token gesetzt sein (siehe [Token-Berechtigungen](#token-berechtigungen)). Ohne
-   dieses Recht antwortet GitHub auf den Dispatch mit 404 statt 403.
-
-Die genaue Anfrage steht im Home-Assistant-Protokoll: Die WARNING-Zeile der Integration, gefiltert
-auf `frickeldave_store_syncfd`, nennt Methode, Pfad und Status im Format
-`GitHub METHOD path → HTTP status (message)`. Der Pfad zeigt, welcher Endpunkt aufgerufen wurde.
+> Diese Abschnitte beschreiben ausschließlich den alten dev/prod-Weg mit Workflow-Dispatch. Seit
+> Syncfd 0.2.0 gibt es diesen Dispatch nicht mehr; aktuelle Fehler betreffen Repository, Branch,
+> Contents-Berechtigung oder den anschließenden Actions-Lauf.
 
 #### Falscher Dispatch-Endpoint bis 0.1.5
 
@@ -831,41 +918,35 @@ Der Dry-Run zeigt vor dem Schreiben:
   Zusammenfassung in der Antwort.
 - In der Übersicht Zählungen für **Produkte** und **Bilder**, jeweils neu, geändert, entfernt und
   unverändert; den Dateistand zeigt die filterbare **Dateiliste** je Zeile.
-- Ob ein Deployment ausgelöst würde — bei `prod` also der Workflow `fd-deploy-prd`. Ein Deployment
-  gilt nur dann als ausgelöst, wenn mindestens eine Datei neu, geändert oder entfernt ist.
+- Ob ein Deployment ausgelöst würde — auf `main` also `fd-deploy-prd` nach erfolgreichem `fd-ci`.
+  Ein Deployment gilt nur dann als ausgelöst, wenn mindestens eine Datei neu, geändert oder entfernt ist.
 - Die betroffene Dateiliste; ab 500 Einträgen ist sie gekürzt und trägt einen Hinweis darauf.
 - Ein Feld `warning` (`string|null`) mit Hinweisen, das das Panel als Warnblock über der Bestätigung
   zeigt.
 
-#### Vergleichsbasis je Ziel (ab 0.1.3)
+#### Vergleichsbasis und Commit-Ziel
 
-Der Dry-Run vergleicht gegen den Branch, der sich durch die Veröffentlichung ändert, nicht gegen den
-Branch, in den der Commit geht. Beim Ziel `dev` ist beides `dev`. Beim Ziel `prod` ist die
-Vergleichsbasis `main` (`settings.prod_branch`), weil `main` der Stand ist, den die Website
-ausliefert.
+Der Dry-Run vergleicht gegen genau den Branch, der sich durch die Veröffentlichung ändert. Bei
+echtem Veröffentlichen committet Syncfd auf denselben Branch. `compare_branch`, `commit_branch`
+und `deployment.branch` nennen daher denselben Wert; die Felder bleiben für die API-Kompatibilität
+erhalten, beschreiben aber keine unterschiedliche Promotion mehr.
 
-Der Commit geht bei beiden Zielen nach `dev`, aber nur, wenn `dev` die Inhalte noch nicht enthält.
-Beim Ziel `prod` stößt die Erweiterung danach den Workflow `fd-deploy-prd` an, der `dev → main`
-zusammenführt. Der prod-Bericht zeigt deshalb, was sich in der Produktion ändert, und nicht, was auf
-`dev` bereits liegt.
+Die Zusammenfassung nennt die Vergleichsbasis; der [Löschschutz](#löschschutz) bezieht sich auf
+den Bericht gegen diesen Branch. In der Oberfläche zeigen **Ziel** den Anzeigenamen und
+**Zielbranch** den technischen Branch. Zähler und Dateiliste zeigen die Differenz gegen genau
+diesen Stand.
 
-Die Antwort trennt beide Branches: `compare_branch` nennt die Vergleichsbasis, `commit_branch` den
-Branch des Commits, und `deployment.branch` bleibt der Zielbranch. Die Zusammenfassung nennt die
-Vergleichsbasis; der [Löschschutz](#löschschutz) bezieht sich auf den Bericht, also auf den Vergleich
-mit dem Zielbranch. In der Oberfläche zeigt **Zielbranch** beim Ziel `prod` den Wert `main`, und
-Zähler wie Dateiliste zeigen die Differenz gegen `main`.
-
-Ein Beispiel: Auf `main` liegen 67 Produkte und 172 Bilder; ein Testprodukt mit einem Bild liegt nur
-auf `dev`. Der prod-Dry-Run meldet das Testprodukt als `neu`, bis `main` es enthält:
+Ein Beispiel: Auf `main` liegen 67 Produkte und 172 Bilder; ein Testprodukt mit einem Bild liegt
+nur lokal im Store. Der Dry-Run für `main:Produktion` meldet das Testprodukt als `neu`, bis `main`
+es nach Commit und Push enthält:
 
 ```text
 Dateien:  neu 1, geändert 1, entfernt 0, unverändert 172
 Produkte: neu 1, geändert 0, entfernt 0, unverändert 67
 ```
 
-Die Katalogdatei zählt als `geändert`, weil sie in `main` bereits existiert; das Bild ist `neu`. Im
-dev-Dry-Run ist dasselbe Produkt `unverändert`, weil `dev` es schon führt. Nach dem Merge über
-`fd-deploy-prd` verschwindet es im prod-Bericht aus `neu`.
+Die Katalogdatei zählt als `geändert`, weil sie in `main` bereits existiert; das Bild ist `neu`.
+Ein späterer Dry-Run gegen denselben Branch meldet das Produkt wieder als `unverändert`.
 
 Die Zählungen der Antwort messen verschiedene Dinge:
 
@@ -899,19 +980,18 @@ lokalen Produkte als unverändert; nur bei neuem oder geändertem Katalog liest 
 Remote-Katalog, und fehlt er im Ziel, gelten weiterhin alle Produkte als neu. Dateizählungen,
 Löschschutz und die Meldung, dass nichts zu ändern ist, bleiben unverändert.
 
-Im Dry-Run wird nichts geschrieben: kein Commit, kein Workflow-Dispatch und kein Schreibzugriff auf
-den Store.
+Im Dry-Run wird nichts geschrieben: kein Commit, kein Push, kein Deployment und kein Schreibzugriff
+auf den Store.
 
-#### Deployment nur bei Änderungen (ab 0.1.5)
+#### Deployment nur bei Änderungen
 
-`deployment.would_trigger` richtet sich seit 0.1.5 nach den tatsächlichen Änderungszahlen beider
-Ziele. Ein Lauf ohne neue, geänderte oder entfernte Datei meldet **kein Deployment**; das gilt für
-den Dry-Run wie für das Veröffentlichen. Beim Ziel `prod` stößt die Erweiterung `fd-deploy-prd` nur
-an, wenn mindestens eine Datei neu, geändert oder entfernt ist. Ohne Änderungen entstehen weder
-Commit noch Workflow-Dispatch, und die Antwort meldet, dass kein Deployment ausgelöst wurde.
+`deployment.would_trigger` richtet sich nach den tatsächlichen Änderungszahlen des ausgewählten
+Ziels. Ein Lauf ohne neue, geänderte oder entfernte Datei meldet **kein Deployment**; das gilt für
+den Dry-Run wie für das Veröffentlichen. Ohne Änderungen entstehen weder Commit noch Push.
 
-Bis 0.1.4 folgte die Meldung nicht den Änderungszahlen; seit 0.1.5 gilt für beide Ziele dieselbe
-Regel.
+Bei einem echten Lauf mit Änderungen committet Syncfd auf den Zielbranch. Der Push auf `main` löst
+`fd-deploy-prd` nach dem zugehörigen erfolgreichen `fd-ci`-Lauf aus; `deployment.mode` ist `push`.
+Ein Workflow-Name wird von Syncfd weder konfiguriert noch zurückgegeben.
 
 ### Veröffentlichungsdialog
 
@@ -1009,12 +1089,12 @@ Veröffentlichen und Katalogimport sind aus der Basis entfernt (siehe
 
 ### Erweiterungspunkt
 
-- `extension.py` führt `CONTRACT_VERSION = 1`.
+- `extension.py` führt seit Basis 0.3.0 `CONTRACT_VERSION = 2`.
 - `async_register_extension(hass, registration)` und `async_unregister_extension(hass, name)` sind
   idempotent und prüfen den Vertrag. Eine unverträgliche Registrierung endet mit
   `contract_mismatch`.
-- `async_get_feature_status(hass)` liefert je Fähigkeit `available`, `reason`, `provider` und
-  `contract_version`.
+- `async_get_feature_status(hass)` liefert je Fähigkeit `available`, `reason`, `provider`,
+  `contract_version` und optional `panel_data`.
 
 ### Was eine Erweiterung bekommt
 
@@ -1026,12 +1106,12 @@ Veröffentlichen und Katalogimport sind aus der Basis entfernt (siehe
 
 - `GET /api/frickeldave_store/me` und `GET`/`PATCH /api/frickeldave_store/settings` liefern
   zusätzlich `features`. Je Fähigkeit stehen `available`, `reason`, `provider` und
-  `contract_version` darin. Ohne installierte Erweiterung sieht die Antwort so aus:
+  `contract_version` und optional `panel_data` darin. Ohne installierte Erweiterung sieht die Antwort so aus:
 
   ```json
   {
-    "publish": { "available": false, "reason": "Die Synchronisation ist nicht installiert…", "provider": "", "contract_version": 1 },
-    "import": { "available": false, "reason": "Die Synchronisation ist nicht installiert…", "provider": "", "contract_version": 1 }
+    "publish": { "available": false, "reason": "Die Synchronisation ist nicht installiert…", "provider": "", "contract_version": 2 },
+    "import": { "available": false, "reason": "Die Synchronisation ist nicht installiert…", "provider": "", "contract_version": 2 }
   }
   ```
 
@@ -1072,7 +1152,8 @@ verteilte Integration. Technisch nutzt sie den Erweiterungspunkt aus
 
 Die Basis behält alles, was ohne Website auskommt: Produkte, Lagerstätten, Bilder samt Optimierung,
 Rechte, KI-Beschreibungen, Artikelnummer-Vorschau, den Bau des Exports (`export.py`) und das Panel
-mit Feature-Gating. Unverändert bleibt `extension.py` mit `CONTRACT_VERSION = 1`.
+mit Feature-Gating. Seit Basis 0.3.0 führt `extension.py` `CONTRACT_VERSION = 2` und überträgt
+optionale `panel_data`, unter anderem die konfigurierten Publish-Ziele.
 
 In 0.2.0 entfernt wurden:
 
@@ -1087,16 +1168,16 @@ In 0.2.0 entfernt wurden:
 - Die Publish-Felder im Options-Flow und der Publish-Tab im Konfigurationspanel.
 
 Der generische Import-Batch bleibt als Fassadenfunktion `async_apply_import_batch` erhalten
-(Contract 1). Die Logik liegt jetzt in `batch_import.py` und enthält keine Netzwerk- oder
-SSRF-Teile mehr.
+(Contract 2, seit Contract 1 unverändert). Die Logik liegt jetzt in `batch_import.py` und
+enthält keine Netzwerk- oder SSRF-Teile mehr.
 
 ### Verhalten ohne und mit Erweiterung
 
 Das Panel richtet sich nach dem Feature-Status der Basis: Entscheidend ist, ob eine Erweiterung
 registriert ist (`provider` gesetzt) und ob sie ihre Aufgabe ausführen kann (`available`).
 
-| Zustand der Erweiterung                          | Buttons `dev` und `prd`                                           | **Katalog importieren** |
-| ------------------------------------------------ | ----------------------------------------------------------------- | ----------------------- |
+| Zustand der Erweiterung                          | Publish-Buttons der konfigurierten Ziele                                           | **Katalog importieren** |
+| ------------------------------------------------ | ------------------------------------------------------------- | ----------------------- |
 | nicht registriert (`provider: ""`)               | nicht vorhanden                                                   | nicht vorhanden         |
 | registriert, aber nicht bereit (etwa ohne Token) | sichtbar, deaktiviert, Grund als Tooltip und Screenreader-Hinweis | sichtbar und aktiv      |
 | registriert und bereit                           | aktiv                                                             | aktiv                   |
@@ -1108,8 +1189,8 @@ Ohne registrierte Erweiterung ist die Basis vollständig benutzbar, nur ohne Web
   Synchronisation ist nicht installiert…“.
 - `POST /api/frickeldave_store/features/publish` und `.../features/import` antworten mit
   `409 feature_unavailable`, eine unbekannte Fähigkeit mit `404 feature_unknown`.
-- Im Panel sind weder die Buttons `dev` und `prd` noch **Katalog importieren** vorhanden. Sie werden
-  nicht gerendert, nicht bloß deaktiviert.
+- Im Panel sind weder die Publish-Buttons der konfigurierten Ziele noch **Katalog importieren**
+  vorhanden. Sie werden nicht gerendert, nicht bloß deaktiviert.
 
 Basis 0.2.0 behandelte einen Eintrag schon dann als vorhanden, wenn die Basis ihn mit
 `available: false` und `provider: ""` meldete. Das Panel zeichnete die Buttons deshalb deaktiviert,
@@ -1117,8 +1198,8 @@ statt sie wegzulassen; so standen sie auch ohne installierte Erweiterung im Pane
 fehlen sie in diesem Zustand vollständig.
 
 Ist die Erweiterung registriert, aber noch nicht bereit — etwa weil im Options-Flow der Erweiterung
-kein Token hinterlegt ist —, bleiben die Buttons `dev` und `prd` sichtbar und sind deaktiviert.
-Tooltip und Screenreader-Text nennen den Grund aus `reason`. **Katalog importieren** ist in diesem
+kein Token hinterlegt ist —, bleiben die Publish-Buttons der konfigurierten Ziele sichtbar und
+sind deaktiviert. Tooltip und Screenreader-Text nennen den Grund aus `reason`. **Katalog importieren** ist in diesem
 Zustand bereits aktiv, weil der Import nach der Registrierung keine weitere Voraussetzung hat.
 
 Ist die Erweiterung registriert und bereit, melden `GET /me` und `/settings` beide Fähigkeiten mit
@@ -1128,20 +1209,33 @@ Ist die Erweiterung registriert und bereit, melden `GET /me` und `/settings` bei
 [Dry-Run](#dry-run), beim [Löschschutz](#löschschutz) und bei den Meldungen aus
 [Fehlerbehandlung und leerer Katalog](#fehlerbehandlung-und-leerer-katalog).
 
-Der frühere Publish-Tab im Konfigurationspanel der Basis entfällt. Token, Repository, Branches,
-Workflow und Importquellen pflegt der Options-Flow der Erweiterung unter **Einstellungen → Geräte &
-Dienste → Frickeldave Store Sync**.
+Der frühere Publish-Tab im Konfigurationspanel der Basis entfällt. Token, Repository, Publish-Ziele
+und Importquellen pflegt der Options-Flow der Erweiterung unter **Einstellungen → Geräte & Dienste →
+Frickeldave Store Sync**.
 
 ### Reihenfolge der Installation
 
-1. Die Basis `frickeldave_store` auf 0.2.0 aktualisieren, danach Home Assistant neu starten.
-2. In HACS ein zweites benutzerdefiniertes Repository anlegen: Repository-URL
-   `https://github.com/Frickeldave/homeassistant-frickeldave-store-syncfd`, Typ **Integration**.
-3. Die Erweiterung `frickeldave_store_syncfd` 0.1.0 installieren und Home Assistant neu starten.
+1. Die Basis `frickeldave_store` **0.3.0** installieren oder aktualisieren und Home Assistant neu
+   starten.
+2. In HACS das zweite benutzerdefinierte Repository
+   `https://github.com/Frickeldave/homeassistant-frickeldave-store-syncfd` als Typ **Integration**
+   eintragen und Syncfd **0.2.0** installieren beziehungsweise aktualisieren.
+3. Home Assistant neu starten und unter **Einstellungen → Geräte & Dienste → Frickeldave Store
+   Sync → Konfigurieren** die Publish-Ziele prüfen. Vorgabe ist `main:Produktion`.
 
-Die Reihenfolge ist bindend: zuerst die Basis, dann die Erweiterung. Fehlt die passende Basis, endet
-der Eintrag der Erweiterung mit `ConfigEntryNotReady`, weil der Erweiterungspunkt nicht vorhanden
-ist.
+Basis und Syncfd müssen wegen Contract 2 zusammenpassen; ältere Vertragspartner werden bewusst
+abgelehnt. Die Reihenfolge ist bindend: zuerst die Basis, dann die Erweiterung. Fehlt die passende
+Basis, endet der Eintrag der Erweiterung mit `ConfigEntryNotReady`.
+
+### Migration auf Contract 2
+
+1. Basis 0.3.0 und Syncfd 0.2.0 gemeinsam über HACS aktualisieren.
+2. Im Options-Flow von Syncfd `publish_targets` auf die gewünschten Zeilen `branch:anzeigename`
+   setzen. Ohne eigene Angabe gilt `main:Produktion`; `dev` wird nicht automatisch übernommen.
+3. Einen Fine-grained Token mit **Contents: Read and write** hinterlegen. Eine frühere
+   Actions-Berechtigung wird nicht mehr benötigt und kann entfernt werden.
+4. Im Panel prüfen, dass genau die konfigurierten Ziele erscheinen, und zunächst einen Dry-Run
+   gegen `main` ausführen.
 
 ### Token-Berechtigungen
 
@@ -1151,22 +1245,21 @@ Die Erweiterung braucht einen Fine-grained Token, der ausschließlich auf
 | Berechtigung | Stufe          |
 | ------------ | -------------- |
 | `Contents`   | Read and write |
-| `Actions`    | Read and write |
 | `Metadata`   | Read           |
 
-`Contents` deckt den Commit ab, den beide Ziele nach `dev` schreiben, `Metadata` das Lesen des
-Repositories. Für das Veröffentlichen nach prod ist zusätzlich `Actions: Read and write` auf
-`Frickeldave/frickeldave.github.io` nötig: Der Prod-Pfad löst den Workflow `fd-deploy-prd` über
-`POST /repos/{repo}/actions/workflows/{workflow}/dispatches` aus. Fehlt dieses Recht, beantwortet
-GitHub den Aufruf mit 404 statt 403; die Fehlermeldung spricht dann von einem fehlenden Repository
-oder Branch, obwohl das Recht fehlt (siehe
-[Fehler beim Veröffentlichen nach prod](#fehler-beim-veröffentlichen-nach-prod)).
+`Contents` deckt Lesen, Blobs, Bäume, Commits und den Ref-Update auf dem ausgewählten Branch ab,
+`Metadata` das Lesen des Repositories. **Actions** wird nicht benötigt: Syncfd dispatcht keine
+Workflows, sondern pusht nur. Das Deployment wird durch die Actions-Konfiguration des
+Website-Repositories ausgelöst.
 
 Der Token wird im Options-Flow der Erweiterung hinterlegt und ist dort write-only: Die Oberfläche
 zeigt nur, dass ein Token hinterlegt ist. Token-Werte gehören weder in dieses Dokument noch in Logs,
 Diagnose oder Export.
 
-### Migration von 0.1.x
+### Migration von 0.1.x (historisch)
+
+> Dieser Abschnitt beschreibt den früheren Umstieg auf Basis 0.2.0. Für die aktuelle Umstellung
+> gilt [Migration auf Contract 2](#migration-auf-contract-2).
 
 1. Die Basis auf 0.2.0 aktualisieren — zuerst die Basis, nicht die Erweiterung.
 2. Die Erweiterung `0.1.0` über HACS als benutzerdefiniertes Repository installieren (siehe
@@ -1287,6 +1380,60 @@ URL-Fehler im Panel, nicht von einem fehlenden oder abgelaufenen Token.
 - Ein Backup ersetzt keine Rechteprüfung: Personen mit Zugriff auf HA-Dateien oder Backups können
   die anwendungsinternen Sperren umgehen.
 
+- Eine Drehung von Bildern schreibt vor dem Überschreiben eine **Original-Sicherung** der Bilddatei
+  nach `backups/images/<artikelnummer>/`. Der Name setzt sich aus Zeitstempel und ursprünglichem
+  Dateinamen zusammen, etwa `backups/images/LAKBCD/2026-11-11T21-15-00Z-LAKBCD-03.jpg`; die Kopie
+  ist byteweise identisch mit dem Original und enthält dessen Pixel, nicht nur Metadaten.
+- Zusätzlich entsteht ein Metadaten-Snapshot `backups/<zeitstempel>-pre-image-rotate.json`. Er hält
+  den Store-Stand vor der Drehung fest — Bildliste, Reihenfolge und Hauptbild —, aber wie alle
+  Snapshots keine Bilddateien. Bis zu dieser Änderung enthielten Snapshots grundsätzlich keine
+  Bilddateien; die Original-Sicherung unter `backups/images/` ist neu.
+- Diese Sicherungen zählen zur Speicherbelegung: `storage.usage.backups_bytes` umfasst seit Basis
+  0.2.9 auch `backups/images/`. Die Zeile **Belegt: …** im Tab Allgemeine Einstellungen wächst also
+  mit jeder Drehung um die Größe des jeweiligen Originals. Die Integration löscht diese Sicherungen
+  nicht automatisch; die Aufbewahrung liegt bei der Administration.
+
+### Bild-Originale nach einer Drehung zurückspielen
+
+Ein Bild lässt sich nicht über das Panel auf den Stand vor einer Drehung bringen; dafür dient die
+Original-Sicherung. Reihenfolge:
+
+1. Home Assistant stoppen, damit während des Kopierens niemand schreibt.
+2. Die passende Sicherung suchen; die Liste ist nach Zeitstempel sortiert, die neueste steht oben:
+
+   ```bash
+   cd config/frickeldave_store
+   ls -1t backups/images/LAKBCD/*-LAKBCD-03.jpg
+   ```
+
+3. Den aktuellen Stand beiseitelegen:
+
+   ```bash
+   cp frickeldave_store.data "frickeldave_store.data.vor-restore-$(date +%F-%H%M)"
+   cp images/LAKBCD/LAKBCD-03.jpg "images/LAKBCD/LAKBCD-03.jpg.vor-restore-$(date +%F-%H%M)"
+   ```
+
+4. Das Original an seinen alten Platz kopieren. Die Sicherung behält die Endung der Bilddatei und
+   stellt den Zeitstempel voran, sodass das Ziel eindeutig bleibt:
+
+   ```bash
+   cp backups/images/LAKBCD/2026-11-11T21-15-00Z-LAKBCD-03.jpg images/LAKBCD/LAKBCD-03.jpg
+   ```
+
+5. Wenn auch die Metadaten zurück sollen, den Snapshot an die Stelle der Store-Datei legen:
+
+   ```bash
+   cp backups/2026-11-11T21-15-00Z-pre-image-rotate.json frickeldave_store.data
+   ```
+
+6. Home Assistant starten und im Panel Produktanzahl, Reihenfolge und das Stichprobenbild prüfen.
+   `bytes`, `width`, `height` und `oversized` ermittelt die Integration beim Lesen neu; ein fehlender
+   Eintrag in `backups/images/` lässt sich nicht rekonstruieren und muss aus einem HA-Backup kommen.
+
+Sicherungen erst löschen, wenn Produktanzahl und Stichprobenbilder stimmen. Bei `share` oder `media`
+liegt der Datenordner unter `/share/frickeldave_store/` beziehungsweise `/media/frickeldave_store/`;
+die Pfade in den Befehlen verschieben sich entsprechend.
+
 ### Wiederherstellung nach dem Datenverlust-Bug (bis 0.1.10)
 
 Wer vor 0.1.11 Produkte durch ein Update verloren hat, holt sie aus einem Backup von **vor** dem
@@ -1328,7 +1475,7 @@ falls ein späterer Schritt doch danebengeht.
 
 | Frage                                                                                         | Stand                                                                                        |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Wie wird der Export zur Website transportiert (HTTPS-Pull aus HA oder PR aus einem Workflow)? | entschieden: `dev` per Commit (Git-Data-API), `prod` per Workflow `fd-deploy-prd`            |
+| Wie wird der Export zur Website transportiert (HTTPS-Pull aus HA oder PR aus einem Workflow)? | aktuell entschieden: konfigurierte Branches per Commit (Git-Data-API), Deployment durch den Push; früher `dev`/`prod` mit Workflow-Dispatch |
 | Welchen Umfang bietet die PayPal-API für Kunden des Business-Kontos?                          | offen, Eigentümer David Koenig und Bruce, Test mit dem Konto                                 |
 | Wie wirken Artikeländerungen auf bereits erstellte PayPal-Rechnungen?                         | offen, Eigentümer David Koenig                                                               |
 | Welche Aufbewahrungs- und Löschfrist gilt für Kundendaten?                                    | offen, Vorschlag 24 Monate nach der letzten Bestellung, Eigentümer David Koenig und Jennifer |

@@ -24,25 +24,30 @@ Die früheren Dev-Releases, das Release-Label-Gate und die Promotion von `dev` n
 
 ## Produktiv-Deployment
 
-Das Deployment wird manuell für `main` gestartet:
+Jeder Push auf `main` startet `fd-ci` und `fd-deploy-prd`. Das Deployment wartet auf
+den erfolgreichen `fd-ci`-Lauf mit genau derselben Commit-SHA und dispatcht dafür keine
+zweite CI. Build und Release verwenden ebenfalls diese SHA, nicht einen inzwischen
+weitergelaufenen Branch-Stand.
+
+Der Workflow führt diese Schritte aus:
+
+1. Der zum Push gehörende `fd-ci`-Lauf muss erfolgreich sein.
+2. Die Version aus `package.json` wird mit dem neuesten stabilen GitHub-Release
+   verglichen.
+3. Ist die Version höher, muss ein passender Abschnitt in `CHANGELOG.md` vorhanden sein.
+4. Die Website wird aus dem auslösenden Commit gebaut und auf GitHub Pages veröffentlicht.
+5. Nur bei einer höheren Version werden anschließend Tag `v<version>` und stabiles
+   GitHub-Release erstellt.
+
+Ein Lauf mit gleicher oder älterer Version deployt ohne neuen Tag und ohne Release.
+Ein manueller Start bleibt für einen Retry möglich; dabei wird wie bisher eine frische CI
+auf `main` dispatched:
 
 ```bash
 gh workflow run fd-deploy-prd.yml --ref main
 ```
 
-Der Workflow führt diese Schritte aus:
-
-1. `fd-ci` wird auf `main` gestartet; der Deploy wartet auf einen erfolgreichen Lauf.
-2. Die Version aus `package.json` wird mit dem neuesten stabilen GitHub-Release
-   verglichen.
-3. Ist die Version höher, muss ein passender Abschnitt in `CHANGELOG.md` vorhanden sein.
-4. Die Website wird aus `main` gebaut und auf GitHub Pages veröffentlicht.
-5. Nur bei einer höheren Version werden anschließend Tag `v<version>` und stabiles
-   GitHub-Release erstellt.
-
-Ein Lauf mit gleicher oder älterer Version deployt ohne neuen Tag und ohne Release.
-Für einen Retry wird derselbe Workflow erneut gestartet; ein separater `force_deploy`-
-Schalter ist nicht mehr nötig.
+Ein separater `force_deploy`-Schalter ist nicht nötig.
 
 Ein Dry Run prüft Versionsstand und CHANGELOG, ohne CI, Deployment, Tag oder Release
 auszulösen:
@@ -50,14 +55,6 @@ auszulösen:
 ```bash
 gh workflow run fd-deploy-prd.yml --ref main -f dry_run=true
 ```
-
-## Podcast-Sync
-
-`fd-podcast-update` vergleicht den RSS-Feed weiterhin mit `main`. Neue Episoden werden
-nach der Metadatengenerierung direkt auf `main` committed; ein zweiter Dev-Branch und
-das Kopieren der Episodendatei zwischen Branches entfallen. Der anschließende
-`deploy-main`-Job baut und veröffentlicht `main`. Geplante Läufe und manuelle Läufe
-ohne `dryRun` deployen; `dryRun=true` validiert nur.
 
 ## Developer-Maschinen
 
@@ -67,8 +64,8 @@ auf Branches lösen weder Image-Builds noch Änderungen an Developer-Maschinen a
 ## Rollback
 
 Ein fehlerhafter Stand auf `main` wird mit einem normalen Revert-Commit zurückgenommen.
-Danach wird `fd-deploy-prd.yml` erneut manuell gestartet. Bei einem Merge-Commit ist
-die erste Elternseite auszuwählen:
+Dessen Push löst CI und Deployment automatisch aus. Bei einem Merge-Commit ist die
+erste Elternseite auszuwählen:
 
 ```bash
 git revert -m 1 <merge-commit>

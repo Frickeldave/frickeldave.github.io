@@ -25,7 +25,7 @@ RUN sed -i 's/\r$//' /usr/local/bin/fd-dev-entrypoint /usr/local/bin/fd-clone-re
     /usr/local/bin/fd-setup /usr/local/bin/fd-welcome /usr/local/lib/fd-dev/fd-status.sh
 
 ENV FD_REPO_URL=https://github.com/Frickeldave/frickeldave.github.io.git \
-    FD_REPO_BRANCH=dev \
+    FD_REPO_BRANCH=main \
     FD_REPO_DIR=/home/appuser/frickeldave.github.io \
     FD_SSH_PORT=2222
 

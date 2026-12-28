@@ -147,28 +147,23 @@ describe('docker-dev-full image', () => {
     }
   });
 
-  test('rebuilds the image when the shared startup runtime changes', () => {
+  test('ships the shared startup runtime and builds only on manual dispatch', () => {
     const workflow = readFileSync(path.resolve('.github/workflows/fd-bootstrap.yml'), 'utf8');
+    assert.match(workflow, /on:\n  workflow_dispatch:/);
+    assert.doesNotMatch(workflow, /on:\n  push:/);
+    assert.match(workflow, /build_image:/);
+    assert.match(workflow, /BUILD_REQUESTED: \$\{\{ inputs\.build_image \}\}/);
+    assert.doesNotMatch(workflow, /git diff --quiet/);
     for (const runtime of [
       'copilot-environment.mjs',
       'copilot-provider.mjs',
       'platform-shared.mjs',
     ]) {
-      assert.ok(workflow.includes(`"scripts/${runtime}"`), `paths must trigger on ${runtime}`);
       assert.ok(
         dockerfile.includes(`COPY --chmod=644 scripts/${runtime}`),
         `the image must ship ${runtime}`
       );
     }
-    assert.match(
-      workflow,
-      /git diff --quiet[^\n]+docker-dev-full"[^\n]+scripts\/copilot-environment\.mjs/
-    );
-    // Keep this on one line: the assertion is about the exact `git diff -- ...` line.
-    assert.match(
-      workflow,
-      /git diff --quiet[^\n]+docker-dev-full"[^\n]+scripts\/copilot-provider\.mjs/
-    );
   });
 
   test('ships the provider runtime without key material or key build arguments', () => {

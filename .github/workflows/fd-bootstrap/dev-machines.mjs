@@ -10,7 +10,7 @@ const repositoryRoot = path.resolve(scriptDir, '..', '..', '..');
 export const DEFAULT_NAMESPACE = 'fd-infra';
 export const DEFAULT_IMAGE = 'ghcr.io/frickeldave/fd-dev-full:latest';
 export const DEFAULT_REPO_URL = 'https://github.com/Frickeldave/frickeldave.github.io.git';
-export const DEFAULT_REPO_BRANCH = 'dev';
+export const DEFAULT_REPO_BRANCH = 'main';
 // Defaults der Dev-Maschine: 16 GiB Limit, weil die Grundlast (3,7 GiB) plus
 // Build-Peak (~8 GiB) das alte 8-GiB-Limit sprengte (Issue #303, OOMKilled 137).
 export const DEFAULT_RESOURCES = Object.freeze({

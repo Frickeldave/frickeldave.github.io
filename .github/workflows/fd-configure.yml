@@ -31,8 +31,7 @@ name: fd-configure (Sync all label namespaces)
 # Sondierreihenfolge und damit die Farben: Die Roster-Reihenfolge gehört zum Vertrag.
 #
 # Hier nicht verwaltet
-# * `status:in-pr-review` und `podcast-update` entstehen von Hand bzw. durch den
-# Podcast-Workflow.
+# * `status:in-pr-review` entsteht von Hand.
 # * `go:done` / `go:cancelled` werden nicht synchronisiert: Niemand nutzt sie.
 # `scripts/sync-project-board.mjs` leitet die Done-Spalte aus dem Issue-Status ab,
 # und `squad-label-enforce.yml` erzwingt nur `go:`-Exklusivität; die beiden Labels

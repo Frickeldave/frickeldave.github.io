@@ -1,6 +1,9 @@
 name: fd-deploy-prd (CI gate, deploy Pages)
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,11 +31,11 @@ jobs:
     steps:
       - name: Dry run — skip CI
         if: ${{ inputs.dry_run }}
-        run: echo "🔍 DRY RUN — skipping the fd-ci dispatch on main."
+        run: echo "🔍 DRY RUN — skipping the fd-ci gate on main."
 
       - name: Run FD CI on main
         id: dispatch
-        if: ${{ !inputs.dry_run }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -46,25 +49,31 @@ jobs:
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          STARTED_AT: ${{ steps.dispatch.outputs.started_at }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          STARTED_AT="${{ steps.dispatch.outputs.started_at }}"
           RUN_ID=""
           for i in $(seq 1 90); do
-            RUN_ID=$(gh run list --workflow=fd-ci.yml --branch main --created ">$STARTED_AT" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [ "$EVENT_NAME" = "push" ]; then
+              RUN_ID=$(gh run list --workflow=fd-ci.yml --branch main --event push --commit "$TARGET_SHA" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            else
+              RUN_ID=$(gh run list --workflow=fd-ci.yml --branch main --commit "$TARGET_SHA" --created ">$STARTED_AT" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            fi
             if [ -n "$RUN_ID" ]; then
               break
             fi
-            echo "⏳ Waiting for fd-ci run to appear (attempt $i)..."
+            echo "⏳ Waiting for the fd-ci run for $TARGET_SHA to appear (attempt $i)..."
             sleep 10
           done
           if [ -z "$RUN_ID" ]; then
-            echo "::error::Timed out waiting for fd-ci run to appear on main."
+            echo "::error::Timed out waiting for the fd-ci run for $TARGET_SHA on main."
             exit 1
           fi
-          echo "🔎 Watching fd-ci run: $RUN_ID"
+          echo "🔎 Watching fd-ci run $RUN_ID for $TARGET_SHA"
           gh run watch "$RUN_ID" --exit-status --interval 15
-          echo "✅ FD CI passed on main"
+          echo "✅ FD CI passed for $TARGET_SHA on main"
 
   decide:
     name: Check version and release state
@@ -77,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -169,7 +178,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Install, build, and upload your site
         uses: withastro/action@v3
@@ -190,7 +199,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 

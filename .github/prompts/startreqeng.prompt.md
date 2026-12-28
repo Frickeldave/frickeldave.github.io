@@ -54,11 +54,11 @@ the run, and two runs in one worktree corrupt that state.
 Before the first content step:
 
 1. Work in the isolated issue worktree the launcher prepared, canonical name `<ProjectName>_IS_<n>`, based
-   on `dev`. Naming, exact matching and reuse rules live in
+   on `main`. Naming, exact matching and reuse rules live in
    `.github/skills/worktree-naming-conventions/SKILL.md`.
 2. Reuse that canonical worktree when it already exists. Never create a second one.
-3. Stop if the worktree is on `main` or on any branch other than `dev`-based work for this issue — never
-   prepare work on `main`.
+3. Stop if the worktree is on `main` or on any branch other than `main`-based work for this issue — never
+   prepare direct work on `main`.
 4. Only when the worktree stands, continue with the gates below.
 
 ## Mandatory gates and preconditions
@@ -81,7 +81,7 @@ Before the first content step:
    - at least one `type:*` label
 4. Source of truth: `.squad/routing.md` for the issue gate, the status whitelist, the routing table and the
    Tony approval, and `.github/ISSUE_TEMPLATE/standard.yaml` for the issue body. Branch naming lives in
-   `docs/13-dev-branch-naming-strategy.md`. This prompt only adds the requirement-engineering steps.
+   `.github/skills/git-workflow/SKILL.md`. This prompt only adds the requirement-engineering steps.
 5. This workflow edits the issue body and labels only. It changes no files, so it neither needs nor may
    touch `.frickeldave-active-issue`: never create, edit, fake or pre-activate that marker. It is activated
    only on Tony's approval, together with `go:yes`.

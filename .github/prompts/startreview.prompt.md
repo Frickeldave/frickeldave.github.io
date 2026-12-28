@@ -13,8 +13,8 @@ prepares the context and dispatches this prompt, never `.github/prompts/startwor
 issue is optional; a standalone PR is a valid review target.
 
 This is `Frickeldave/frickeldave.github.io`: a single Astro 7 repository (TypeScript, Tailwind CSS 4,
-Node 24, npm) with content below `src/content/`. Pull requests target `dev`, the integration branch. `main`
-is updated exclusively by the `fd-deploy-prd` workflow — a PR against `main` is not reviewable here.
+Node 24, npm) with content below `src/content/`. Pull requests target `main`, the integration branch.
+Every push to `main` runs `fd-ci` and `fd-deploy-prd` for the same commit SHA.
 
 Relevant skills:
 
@@ -33,7 +33,7 @@ Metadata of a linked issue is context only.
 ## Mandatory gates
 
 1. Verify the PR exists and is not a draft. Load the actual `headRefName`; never create a replacement
-   implementation branch. Refuse a PR whose base is `main` and point to `fd-deploy-prd`.
+   implementation branch. Require `main` as the PR base and refuse any other base.
 2. Finish the identity check before preparing branch, worktree or runtime. Inside tmux the session named by
    the launcher (`tmux session:`) is authoritative: `PR<n>` or `IS<m>` of the linked issue (already checked
    by the launcher). Any other session stops; issue sessions are not renamed for PR reviews. Outside tmux,
@@ -72,11 +72,11 @@ Metadata of a linked issue is context only.
    (`npm run start-work`).
 6. At the end, on a positive verdict (no blocking findings, checks green), ask the human via `ask_user`
    whether the PR should be formally approved (`gh pr review --approve`) and merged with a squash merge into
-   `dev`. Never approve or merge without an explicit yes; a textual approval in the verdict does not replace
-   that question. Never merge into `main` — production deploys are owned by `fd-deploy-prd` and stay with
-   the human. On yes: approve, merge into `dev`, and document the result in the PR and the linked issue.
-   Never close the issue; closing happens only on explicit human command. If approval fails (for example on
-   your own PR), report it and ask whether to merge anyway. Do not offer anything on findings or red checks.
+   `main`. Never approve or merge without an explicit yes; a textual approval in the verdict does not replace
+   that question. On yes: approve, merge into `main`, and document the result in the PR and the linked issue.
+   The merge push starts CI and production deployment automatically. Never close the issue; closing happens
+   only on explicit human command. If approval fails (for example on your own PR), report it and ask whether
+   to merge anyway. Do not offer anything on findings or red checks.
 
 ## Hard boundaries
 
@@ -85,8 +85,8 @@ Metadata of a linked issue is context only.
 - No session creation, attachment, switching or renaming, and no overwriting on collisions.
 - No new issue implementation branch, no issue reassignment, no draft creation and no change to reviewer
   requests.
-- No work in the main checkout, in unrelated worktrees or with recomputed ports; no commit, merge or push on
-  `main`.
+- No work in the main checkout, in unrelated worktrees or with recomputed ports; no direct commit or push on
+  `main`; a merge there only through the explicit approval in step 6.
 - A missing issue link still allows a read-only PR review.
 
 ## Output

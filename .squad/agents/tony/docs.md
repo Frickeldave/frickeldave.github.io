@@ -27,7 +27,7 @@
 | Dokument | Pfad | Relevanz |
 |----------|------|----------|
 | **Commit-Messages** | `docs/12-dev-messages.md` | 🟡 Conventional Commits-Standard |
-| **Branch-Naming-Strategie** | `docs/13-dev-branch-naming-strategy.md` | 🟡 Git-Workflow, Branch-Typen |
+| **Branch-Naming-Strategie** | `.github/skills/git-workflow/SKILL.md` | 🟡 Git-Workflow, Branch-Typen |
 | **Bild-Handling** | `docs/16-write-image-handling.md` | 🟡 Asset-Strategie, UrhG-Compliance |
 | **Linter-Integration** | `docs/linter/01-linter-start.md` | 🟡 Qualitätssicherungs-Architektur |
 | **Dev-Installation** | `docs/10-dev-install.md` | 🔵 Entwickler-Setup |

@@ -35,7 +35,7 @@ Dieser Blog basiert auf modernen Web-Technologien:
 - [Installationsanleitung](./docs/10-dev-install.md)
 - [Nutzung](./docs/11-dev-usage.md)
 - [Richtlinien für Commit-Messages](./docs/12-dev-messages.md)
-- [Branching- und Naming-Strategie](./docs/13-dev-branch-naming-strategy.md)
+- [Branching- und Naming-Strategie](./.github/skills/git-workflow/SKILL.md)
 - [Kategorien und Tags](./docs/14-write-categories-and-tags.md)
 - [Projektstruktur](./docs/15-write-structure.md)
 - [Architekturentscheidungen](./docs/40-arch-architecture-decisions.md)
@@ -53,9 +53,7 @@ Dieser Blog basiert auf modernen Web-Technologien:
 ### Eigene Features
 
 - [Redirect-System](./docs/features/fr001-redirects.md)
-- [Produktkatalog](./docs/features/fr003-catalog.md)
-- [Automatisierter Podcast-Sync](./docs/features/fr005-podcast-sync.md)
-- [Automatisiertes Dev-Deployment](./docs/features/fr006-autodeploy.md)
+- [Home-Assistant-Katalogverwaltung](./docs/features/fr008-ha-manager.md)
 
 ### Linting & Codequalität
 

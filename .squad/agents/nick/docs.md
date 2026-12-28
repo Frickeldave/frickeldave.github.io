@@ -9,7 +9,7 @@
 |----------|------|----------|
 | **Autodeploy (FR006)** | `docs/features/fr006-autodeploy.md` | ⭐ Deployment-Workflows, CI/CD-Pipelines, Branch-Strategie |
 | **Podcast-Update (FR005)** | `docs/features/fr005-podcast-sync.md` | ⭐ GitHub Actions Workflow, Automatisierung |
-| **Branch-Naming-Strategie** | `docs/13-dev-branch-naming-strategy.md` | 🟢 Git-Workflow, Branch-Typen |
+| **Branch-Naming-Strategie** | `.github/skills/git-workflow/SKILL.md` | 🟢 Git-Workflow, Branch-Typen |
 | **Husky-Anleitung** | `docs/linter/02-linter-husky.md` | 🟢 Git-Hooks, Pre-Commit-Infrastruktur |
 | **12-Factor App Audit Template** | `docs/60-ops-12-factor-audit-template.md` | 🟢 Betriebliche Anforderungen, DevOps-Audit |
 

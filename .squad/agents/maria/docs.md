@@ -21,7 +21,7 @@
 |----------|------|----------|
 | **Kategorien & Tags** | `docs/14-write-categories-and-tags.md` | ⭐ Taxonomie für Blog-Content |
 | **Commit-Messages** | `docs/12-dev-messages.md` | 🟢 Conventional Commits-Richtlinie |
-| **Branch-Naming-Strategie** | `docs/13-dev-branch-naming-strategy.md` | 🟢 Branching-Dokumentation |
+| **Branch-Naming-Strategie** | `.github/skills/git-workflow/SKILL.md` | 🟢 Branching-Dokumentation |
 
 ## Dev-Anleitungen
 

@@ -14,6 +14,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Sichtbarkeit über `@media (pointer: coarse)`, die deutschen Mikrotexte und die unveränderte
   Server-Pipeline. Die Dokumentation folgt dem Integrations-Release 0.2.10 (2026-11-12, #321) mit der
   für Android korrigierten Kamera-Aufnahme; die Bilddrehung kam mit 0.2.9 (#322).
+- Dokumentation des Drehens von Produktbildern um 90° in `docs/features/fr008-ha-manager.md`: neue
+  Schaltflächen **↺ 90°** und **↻ 90°** im Tab Bilder, Endpoint
+  `POST /api/frickeldave_store/products/{artikelnummer}/images/{name}/rotate`, Formate und
+  Qualitätsstufen, die bewusste Ablehnung animierter GIF- und WebP-Dateien sowie die
+  Original-Sicherung unter `backups/images/` (Basis 0.2.9, #322).
+
+
+### Changed
+
+- Die Website-Automation ist vollständig auf `main` umgestellt: Issue-Branches und Pull Requests
+  basieren auf `main`, und jeder Push dorthin startet `fd-deploy-prd`. Das Deployment wartet auf
+  den erfolgreichen `fd-ci`-Lauf mit derselben Commit-SHA; Build und Release verwenden diesen Stand.
+  Ein manueller Dispatch bleibt für Retries und Dry-Runs erhalten.
+- Die FR008-Dokumentation beschreibt Basis 0.3.0 und Syncfd 0.2.0 mit Contract 2: Publish-Ziele
+  werden in Home Assistant zeilenweise als `branch:anzeigename` konfiguriert, und das Panel erzeugt
+  genau einen Button je Ziel. Syncfd committet auf denselben Branch, den es vergleicht, und kennt
+  keine Workflow-Namen mehr.
+
+### Removed
+
+- Die Dev-Deployment-, Promotion- und Release-Label-Jobs sowie ihre Hilfsskripte sind entfernt.
+  Der bisherige `dev`-Stand ist in `main` gemergt; die alte Dev-Umgebung wird neu aufgebaut.
+- Der Podcast-Sync ist vollständig entfernt: Workflow, Update- und Metadatenskripte,
+  `metadata.json` und das nur dafür verwendete Catalog-only-Skript. Podcast-Inhalte bleiben
+  erhalten.
 
 ## [1.0.15] - 2026-11-11
 

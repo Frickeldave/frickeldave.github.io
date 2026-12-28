@@ -19,7 +19,6 @@
 |----------|------|----------|
 | **Architekturentscheidungen** | `docs/40-arch-architecture-decisions.md` | 🟡 SSG-Constraints, Component Islands, Hydration-Strategie |
 | **Autodeploy (FR006)** | `docs/features/fr006-autodeploy.md` | 🔵 Build-Prozess verstehen (Auswirkung auf Assets) |
-| **Podcast-Sync (FR005)** | `docs/features/fr005-podcast-sync.md` | 🔵 Content-Struktur für DOAG-Seite |
 | **Kategorien & Tags** | `docs/14-write-categories-and-tags.md` | 🔵 Taxonomie für Blog-Filter-UI |
 | **Linter-Übersicht** | `docs/linter/01-linter-start.md` | 🔵 Prettier-Formatierung für `.astro`-Dateien |
 

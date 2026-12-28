@@ -225,7 +225,7 @@ describe('manifest rendering', () => {
     );
     assert.equal(env.FD_SSH_PUBLIC_KEY, '');
     assert.equal(env.FD_REPO_URL, 'https://github.com/Frickeldave/frickeldave.github.io.git');
-    assert.equal(env.FD_REPO_BRANCH, 'dev');
+    assert.equal(env.FD_REPO_BRANCH, 'main');
   });
 
   test('declares cpu and memory requests and limits', () => {
@@ -468,9 +468,8 @@ describe('render CLI resource flags', () => {
     assert.match(inputs.restart_machines.description, /ALL DATA IN THE CONTAINER IS LOST/);
     assert.match(inputs.restart_machines.description, /Empty = restart nothing/);
 
-    // The push trigger carries no inputs, so a push run keeps every value empty
-    // (no image build, no restart) and only the path/diff logic decides.
-    assert.equal(workflow.on.push.inputs, undefined);
+    // Bootstrap is manual-only; pushes never build images or restart machines.
+    assert.equal(workflow.on.push, undefined);
 
     const step = workflow.jobs['dev-machines'].steps.find(
       (candidate) => candidate.name === 'Render dev machine manifests'
@@ -485,8 +484,8 @@ describe('render CLI resource flags', () => {
     for (const flag of ['--cpu-request', '--memory-request', '--cpu-limit', '--memory-limit']) {
       assert.ok(step.run.includes(flag), `the render step must pass ${flag}`);
     }
-    // Empty inputs must be skipped instead of becoming an empty argument. A push
-    // run has no inputs at all, and a manually cleared field must behave the same.
+    // Empty inputs must be skipped instead of becoming an empty argument, so a
+    // manually cleared field falls back to the renderer default.
     for (const variable of [
       'DEV_CPU_REQUEST',
       'DEV_MEMORY_REQUEST',
@@ -496,8 +495,7 @@ describe('render CLI resource flags', () => {
       assert.ok(step.run.includes(`[ -n "\${${variable}}" ]`), `${variable} needs an -n guard`);
     }
 
-    // Push runs carry no inputs, so the restart and build decisions must come from
-    // `inputs.*` alone and stay empty: no automatic restart, no automatic build.
+    // Restart and build decisions come only from the manual `inputs.*` values.
     const restartStep = workflow.jobs['dev-machines'].steps.find((candidate) =>
       (candidate.name ?? '').startsWith('Restart selected machines')
     );
@@ -781,7 +779,7 @@ describe('image reference hygiene', () => {
       .replaceAll('__NAMESPACE__', 'fd-infra')
       .replaceAll('__KANIKO_IMAGE__', 'ghcr.io/frickeldave/fd-dev-kaniko:latest')
       .replaceAll('__GIT_TOKEN_SECRET_NAME__', 'kaniko-fd-dev-full-40235439435-1-git')
-      .replaceAll('__GIT_CONTEXT__', 'git://github.com/Frickeldave/frickeldave.github.io.git#refs/heads/dev#abc')
+      .replaceAll('__GIT_CONTEXT__', 'git://github.com/Frickeldave/frickeldave.github.io.git#refs/heads/main#abc')
       .replaceAll('__DOCKERFILE_PATH__', '.github/workflows/fd-bootstrap/docker-dev-full/Dockerfile')
       .replaceAll('__DESTINATION_ARGS__', '--destination=ghcr.io/frickeldave/fd-dev-full:latest')
       .replaceAll('__DEV_BASE_IMAGE__', 'ghcr.io/frickeldave/fd-dev-base:latest')

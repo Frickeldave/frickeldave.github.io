@@ -68,21 +68,21 @@ Scope-Begrenzung:
 
 ## Branching & Commit-Konvention
 
-Dev-First mit Issue-Branch und Draft-PR — Integration passiert in `dev`, Review über einen Draft-PR.
+Main-basiert mit Issue-Branch und Draft-PR — Integration und Review passieren über `main`.
 
-- `dev` ist der Integrationsbranch. `main` wird ausschließlich über den Workflow `fd-deploy-prd` aktualisiert (manuell, mit Versionsprüfung). Direkte Pushes oder PRs nach `main` sind nicht vorgesehen.
-- Normale Squad-Arbeit läuft auf einem Issue-Branch statt auf `dev`: `npm run start-work -- IS_<n>` legt `feat/issue-<n>-<slug>` von `dev` an (fail-closed, wenn `dev` weder lokal noch auf `origin` auflösbar ist), erstellt einen Worktree mit Bootstrap-Commit und öffnet einen Draft-PR gegen `dev`. Der Draft-PR ist das Review-Artefakt; nichts merged automatisch.
+- `main` ist der Integrationsbranch. Jeder Push auf `main` löst `fd-deploy-prd` mit CI- und Versionsprüfung aus; ein manueller Dispatch bleibt für Retries möglich.
+- Normale Squad-Arbeit läuft auf einem Issue-Branch: `npm run start-work -- IS_<n>` legt `feat/issue-<n>-<slug>` von `main` an (fail-closed, wenn `main` weder lokal noch auf `origin` auflösbar ist), erstellt einen Worktree mit Bootstrap-Commit und öffnet einen Draft-PR gegen `main`. Der Draft-PR ist das Review-Artefakt; nichts merged automatisch.
 - Die drei Einstiegspunkte:
-	- `npm run start-work -- IS_<n>` — Issue-Branch, Worktree und Draft-PR gegen `dev`, danach Copilot-Dispatch im Worktree.
+	- `npm run start-work -- IS_<n>` — Issue-Branch, Worktree und Draft-PR gegen `main`, danach Copilot-Dispatch im Worktree.
 	- `npm run start-reqeng -- IS_<n>` — Requirement-Engineering-Worktree/Session für ein Issue (nutzt `.github/prompts/startreqeng.prompt.md`).
 	- `npm run start-review -- PR_<n>` — Review-Worktree auf dem Head-Branch eines bestehenden PR (nutzt `.github/prompts/startreview.prompt.md`).
 	- Auf Windows gibt es keinen tmux-Build: `--notmux` verwenden (Foreground statt tmux-Session).
 - Branch-Namen folgen Conventional Branch Names (`<type>/<description>`), passend zum Husky-Pre-Push-Hook: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `refactor/…`, `test/…`, `build/…`, `ci/…`, `perf/…`, `style/…`.
 	- Das Schema `squad/{issue}-{slug}` ist verboten — der Hook kennt keinen Typ `squad` und lehnt den Push ab.
 	- Die Allowlist des Hooks führt derzeit `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `ci`, `chore`; `build/…` wird erst nach Erweiterung dieser Liste akzeptiert.
-- Merge-Richtung: Feature-Branch → `dev` ausschließlich als Squash-Merge und nur nach expliziter menschlicher Bestätigung (siehe `.github/prompts/startreview.prompt.md` — eine textliche Freigabe im Review-Verdict ersetzt kein „Ja“ der Person). `dev` → `main` bleibt dem Workflow `fd-deploy-prd` vorbehalten.
+- Merge-Richtung: Feature-Branch → `main` ausschließlich als Squash-Merge und nur nach expliziter menschlicher Bestätigung (siehe `.github/prompts/startreview.prompt.md` — eine textliche Freigabe im Review-Verdict ersetzt kein „Ja“ der Person). Der Push des Merge-Commit löst CI und Deployment automatisch aus.
 - Commit-Messages nach Conventional Commits (`type(scope): description`); Issue-Referenz im Commit-Body (`Closes #N`).
-- Ausnahme: rein administrative Änderungen, die ausschließlich `.squad/`-Governance-Dateien oder Repo-Metadaten betreffen, dürfen weiterhin unmittelbar auf `dev` committet werden. Jede Änderung an `src/`, `scripts/` oder `.github/` läuft über den Issue-Branch-Flow.
+- Ausnahme: rein administrative Änderungen, die ausschließlich `.squad/`-Governance-Dateien oder Repo-Metadaten betreffen, dürfen nach ausdrücklicher menschlicher Freigabe unmittelbar auf `main` committet werden. Jede Änderung an `src/`, `scripts/` oder `.github/` läuft über den Issue-Branch-Flow.
 
 ## Directory Exclusions
 

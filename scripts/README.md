@@ -2,7 +2,7 @@
 
 Diese Seite beschreibt alle Hilfsskripte unter `scripts/`. Sie sind in Node.js geschrieben, laufen
 plattformübergreifend (Windows, Linux, macOS) und decken Build, Prosa-Prüfung, Issue-Workflows,
-Release, Projekt-Board, Übersetzung und Podcast-Sync ab.
+Release, Projekt-Board und Übersetzung ab.
 
 Fast jedes Skript lässt sich über ein npm-Skript aufrufen. Wo es kein npm-Skript gibt, steht der
 direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten: Git, GitHub CLI
@@ -18,7 +18,6 @@ direkte `node`-Aufruf daneben. Externe Werkzeuge, die einzelne Skripte erwarten:
 - [Projekt-Board synchronisieren](#projekt-board-synchronisieren)
 - [Übersetzung von Inhalten](#übersetzung-von-inhalten)
 - [Runner-Bootstrap](#runner-bootstrap)
-- [Podcast-Update](#podcast-update)
 - [Tests](#tests)
 - [Hinweise](#hinweise)
 
@@ -168,8 +167,9 @@ node scripts/merge-branches.mjs main     # explizit nach main
 
 Erstellt über die GitHub CLI einen Pull Request, kann ihn per Auto-Merge zusammenführen und bietet bei
 Konflikten eine interaktive Auflösung an. Für `main` ist das Skript **nicht** der Release-Weg: Die
-Die Produktion läuft manuell über `fd-deploy-prd.yml` mit CI-Gate und Versionsprüfung
-(siehe [Versionierung und Release](../docs/workflow/versionierung%20und%20release.md)).
+Die Produktion läuft bei jedem Push auf `main` über `fd-deploy-prd.yml` mit CI-Gate und
+Versionsprüfung; ein manueller Dispatch bleibt für Retries möglich (siehe
+[Versionierung und Release](../docs/workflow/versionierung%20und%20release.md)).
 
 ### `versionbump.mjs`
 
@@ -182,31 +182,6 @@ Hebt `version` in `package.json` und `package-lock.json` an und verschiebt die E
 `## [Unreleased]` in einen neuen Abschnitt `## [x.y.z]` in `CHANGELOG.md`. Genau diesen Abschnitt
 verlangt `fd-deploy-prd` vor einem Release. Das Skript committet und pusht nicht — Commit und Push
 bleiben ein bewusster eigener Schritt.
-
-## Katalog-Deploy klassifizieren
-
-`catalog-only.mjs` klassifiziert einen Diff in verwaltete Katalogpfade, deploy-neutrale
-und seitenrelevante Pfade.
-
-```bash
-git diff --name-only origin/main HEAD | node scripts/catalog-only.mjs
-```
-
-Exit `0` nur bei mindestens einem verwalteten Katalogpfad (`public/data/handmade.json`,
-`src/assets/handmade/<3D|EP|LA|SB|WO>/<Artikel>/<Artikel>-NN.<jpg|jpeg|png|webp|gif>`) und
-keinem seitenrelevanten Pfad. Deploy-neutral sind `docs/**`, `.squad/**`, `.github/**`,
-`.husky/**`, `test/**`, `scripts/*` (außer `build-*`/`install-*`), README/CHANGELOG,
-Lint-/Format-Configs und `LICENSE`. Seitenrelevant — und damit release-pflichtig — sind
-`src/**`, `public/**` außer dem Katalog, die Root-Build-Eingaben (`astro.config.mjs`,
-`tailwind.config.*`, `postcss.config.js`, `tsconfig.json`, `package.json`,
-`package-lock.json`, `wrangler.jsonc`) sowie `scripts/build-*` und `scripts/install-*`.
-Nicht auswertbare Pfade (Traversal, absolut, Backslash) gelten fail-closed als
-seitenrelevant.
-
-Optionen: `--mode=is-managed` verlangt weiterhin den reinen Katalog-Diff (Exit `0` nur bei
-ausschließlich verwalteten Pfaden), `--json` gibt die vollständige Klassifikation
-(`catalog_only`, `promote_safe`, `managed`, `neutral`, `site`, `files`, `classification`,
-`summary`) als eine JSON-Zeile aus.
 
 ## Gemeinsame Module
 
@@ -309,43 +284,12 @@ das Skript mit einer klaren Meldung ab.
 Der Workflow `.github/workflows/fd-bootstrap.yml` baut die Dev-Images und legt bei Bedarf
 Entwicklungsmaschinen an. Details stehen in `bootstrap/README.md`.
 
-## Podcast-Update
-
-Die vier Skripte unter `scripts/workflows/podcast-update/` bilden den Ablauf von
-`.github/workflows/fd-podcast-update.yml` ab.
-
-### `compare-episodes.mjs`
-
-Liest den Acast-RSS-Feed, parst die Episoden und vergleicht sie mit dem Frontmatter von
-`src/content/aboutme/doag.md`. Die älteste fehlende Episode landet als JSON in `missing-episode.json`
-und in `GITHUB_OUTPUT` für die nachfolgenden Schritte.
-
-### `generate-metadata.mjs`
-
-Erzeugt die Episoden-Metadaten über die GitHub Copilot CLI (`gh copilot`, das intern die Copilot CLI
-aufruft) und schreibt sie als `metadata.json`. Schlägt die CLI fehl, greift ein Fallback auf die API
-bzw. auf manuelle Eingaben.
-
-### `generate-metadata-api.mjs`
-
-Dieselbe Aufgabe ohne CLI: erzeugt die Metadaten direkt über die API.
-
-### `update-doag.mjs`
-
-```bash
-node scripts/workflows/podcast-update/update-doag.mjs
-node scripts/workflows/podcast-update/update-doag.mjs --dry-run
-```
-
-Fügt die neue Episode mit einer eindeutigen fünfstelligen ID am Anfang des Episoden-Arrays in
-`doag.md` ein und behält dabei Einrückung und Zeilenstruktur bei. `--dry-run` validiert nur.
-
 ## Tests
 
 - `npm run test:scripts` — Tests der Start-Flow- und Release-Skripte:
   `start-work.test.mjs`, `start-reqeng.test.mjs`, `start-review.test.mjs`, `start-flow-flags.test.mjs`,
   `flow-shared.test.mjs`, `platform-shared.test.mjs`, `copilot-environment.test.mjs`,
-  `ensure-issue-branch.test.mjs`, `versionbump.test.mjs`, `catalog-only.test.mjs`. Der Lauf braucht
+  `ensure-issue-branch.test.mjs`, `versionbump.test.mjs`. Der Lauf braucht
   `--experimental-test-module-mocks`.
 - `npm run test:bootstrap` — Tests des Bootstrap-Skripts.
 - `test-mock-support.mjs` — Adapter, der die für vitest geschriebenen Tests auf `node --test`
@@ -365,6 +309,6 @@ Playwright-e2e-Tests und der 3D-Build-Test liegen außerhalb von `scripts/` unte
   `scripts/`, nicht in einmalige Befehlszeilen.
 - **Branch- und Commit-Konventionen** für Skript-Änderungen stehen in
   [Richtlinien für Commit-Messages](../docs/12-dev-messages.md) und
-  [Branching- und Naming-Strategie](../docs/13-dev-branch-naming-strategy.md).
+  [Branching- und Naming-Strategie](../.github/skills/git-workflow/SKILL.md).
 - **Release-Weg** ist in [Versionierung und Release](../docs/workflow/versionierung%20und%20release.md)
-  beschrieben; `main` wird manuell über `fd-deploy-prd` deployt.
+  beschrieben; jeder Push auf `main` deployt nach erfolgreichem `fd-ci` über `fd-deploy-prd`.

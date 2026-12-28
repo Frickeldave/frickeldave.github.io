@@ -11,9 +11,8 @@ name: fd-bootstrap (Developer machines)
 # lauscht sshd im Container auf Port 2222.
 #
 # Das Image fd-dev-full wird von einem wegwerfbaren Kaniko-Job gebaut (gleiches
-# Muster wie die Vorlage), wenn sich sein Dockerfile-Verzeichnis oder ein
-# gemeinsames Runtime-Skript ändert oder `build_image` gesetzt ist. Das
-# Runner-Image bringt kubectl + crane mit, in fd-infra liegen die
+# Muster wie die Vorlage), wenn es bei einem manuellen Lauf mit `build_image`
+# angefordert wird. Das Runner-Image bringt kubectl + crane mit, in fd-infra liegen die
 # kaniko-builder-Role/RoleBinding und das Image fd-dev-kaniko für genau diesen Job.
 #
 # Laufende Maschinen werden nie automatisch neu gestartet (StatefulSet-

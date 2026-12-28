@@ -14,8 +14,8 @@ ID. Reject `PR_<id>` and `--pr` with a pointer to `npm run start-review`. A draf
 the issue is integration context, not a second implementation target.
 
 This is `Frickeldave/frickeldave.github.io`: a single Astro 7 repository (TypeScript, Tailwind CSS 4,
-Node 24, npm) with content below `src/content/`, deployed by GitHub Actions to GitHub Pages. `dev` is the
-integration branch; `main` is updated only by the `fd-deploy-prd` workflow. There are no sibling
+Node 24, npm) with content below `src/content/`, deployed by GitHub Actions to GitHub Pages. `main` is the
+integration branch; every push to it runs `fd-ci` and `fd-deploy-prd`. There are no sibling
 repositories and no parallel product teams.
 
 Read these skills before the gates:
@@ -73,8 +73,8 @@ number does not authorize picking an issue.
      Scope / Out of scope, Affected components, Open questions, Risk, `### Clarifications / Decisions` and
      `### Implementation plan` — plus the requirement hand-off comment when one is present. Report a body
      that lacks the spec or the implementation plan instead of inventing the missing content.
-3. Check that `dev` is available before assigning or preparing anything; never fall back to `main` and never
-   commit or merge on `main`.
+3. Check that `main` is available as the base before assigning or preparing anything; never
+   commit or merge directly on `main`.
 4. Finish the identity checks before preparing branch, worktree or runtime. Without tmux (`--notmux` on
    Windows) no session may be created or attached. Inside tmux an exact `IS<n>` needs no confirmation. A
    canonical PR context (`PR<n>`, `PR_<n>`, `PR-<n>`) must stop and point to `npm run start-review`. If the
@@ -83,7 +83,7 @@ number does not authorize picking an issue.
    renames, after a collision check and with verification. An unrelated name remains an error. Never switch
    to another session and never overwrite one. Do not ask again when the launcher already verified identity.
 5. Before hand-over, the Scribe finalization (step 6) must have succeeded and `.squad/decisions.md` must be
-   part of the same commit series on `dev`.
+   part of the same commit series on the issue branch.
 
 If a gate fails, stop without further preparation and report the concrete reason.
 
@@ -91,18 +91,18 @@ If a gate fails, stop without further preparation and report the concrete reason
 
 1. Pass the gates and keep the verified single issue identity.
 2. Reuse the exact neighbouring worktree `<ProjectName>_IS_<id>` and the branch the launcher prepared. When
-   the launcher creates a new branch, it follows `<type>/<issue-id>-<title-slug>` based on `dev`, as
-   described in `docs/13-dev-branch-naming-strategy.md` and enforced by the Husky pre-push hook (`<type>` is
-   a Conventional Commits type: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `build`, `ci`, `perf`,
-   `style`). Never use `squad/{issue}-{slug}`. Keep an already registered legacy issue branch. Integration
-   target is `dev`; `main` is out of scope for this workflow and stays owned by `fd-deploy-prd`. See the
+   the launcher creates a new branch, it follows `<type>/issue-<number>-<kebab-case-slug>` based on
+   `main`, as described in `.github/skills/git-workflow/SKILL.md` and enforced by the Husky pre-push hook
+   (`<type>` is a Conventional Commits type: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `build`,
+   `ci`, `perf`, `style`). Never use `squad/{issue}-{slug}`. Keep an already registered legacy issue
+   branch. Integration target is `main` through the reviewed PR; never commit directly on `main`. See the
    linked skills for worktree reuse.
 3. Use only the port environment the launcher provides — it exports `DEV_SERVER_PORT` per issue; never
    recompute or shift that value. Without the launcher variable the Astro dev server falls back to
    `http://localhost:4321`; name concrete ports whenever you start services or describe tests.
-4. If a draft PR is used for the issue, reuse the existing one and base it explicitly on `dev`. A PR is
-   optional in this single-developer flow: `.squad/routing.md` allows agents to commit directly on `dev`.
-   Keep the launcher's developer-only reviewer filtering and report API errors accurately.
+4. If a draft PR is used for the issue, reuse the existing one and base it explicitly on `main`.
+   Commits stay on the issue branch, never directly on `main`. Keep the launcher's developer-only
+   reviewer filtering and report API errors accurately.
 5. **Dispatch (mandatory):** dispatch the implementation with the `task` tool to the implementer member from
    the labels and hand over the issue body with the finished specification (Goal, Technical description,
    Acceptance criteria, Scope / Out of scope, Affected components, `### Clarifications / Decisions`,
@@ -125,8 +125,8 @@ If a gate fails, stop without further preparation and report the concrete reason
    result), branch/commit or PR reference, Scribe entry counts and ports for manual testing. When a
    `squad:pepper` requirement phase ran, name the specification the work implements (its hand-off comment or
    body sections) so the delivered result is traceable to the approved spec. Do not close the issue.
-8. Commit on `dev` with a Conventional Commit (`type(scope): description`) and `Closes #<id>` in the body.
-   Never push or commit on `main`.
+8. Commit on the issue branch with a Conventional Commit (`type(scope): description`) and
+   `Closes #<id>` in the body. Never push or commit directly on `main`.
 
 ## Completion checklist (tick before "done")
 
@@ -134,7 +134,7 @@ If a gate fails, stop without further preparation and report the concrete reason
       `tony_approved: true`, identity/`--notmux`)
 - [ ] Requirement phase respected: finished spec in the body, `go:spec-finished` trace from the
       `squad:pepper` run, hand-off comment read
-- [ ] Worktree `<ProjectName>_IS_<id>` on a `dev`-based branch; PR (if used) targets `dev`
+- [ ] Worktree `<ProjectName>_IS_<id>` on a `main`-based issue branch; PR (if used) targets `main`
 - [ ] Implementation dispatched to a real Squad member (name in the dispatch log), not done by me
 - [ ] Validation commands run and reported: the light checks `lint:check`, `format:check`, `prose` and
       `test:bootstrap` in the dev pod; production build and e2e are verified by the `fd-ci` run after the
@@ -146,7 +146,7 @@ If a gate fails, stop without further preparation and report the concrete reason
 
 - No PR selection and no PR as implementation target; use `npm run start-review` for reviews.
 - No implementation in the main checkout, and none before the approval, gate-marker and worktree gates pass.
-- No work on `main`: no commit, merge or push to `main`.
+- No direct work on `main`: no direct commit, merge or push; integration happens only through the reviewed PR.
 - No automatic session creation/attachment, no unrelated renaming, no overwriting on collisions and no nested
   tmux session.
 - No secret disclosure and no port recomputation.
