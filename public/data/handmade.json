@@ -52,6 +52,22 @@
       "category": "3D"
     },
     {
+      "name": "Happy Birthday Flaschenhalsschild",
+      "description": "Dieses Happy-Birthday-Flaschenhalsschild im 3D-Look ist ein fröhlicher Blickfang für jede Geburtstagsflasche. Das moderne „Happy Birthday“-Schriftbild mit verspielter Schriftlage und kleinem Herzdetails macht aus Wein, Sekt oder anderen Lieblingsgetränken im Handumdrehen ein persönliches Geschenk. Mit einer Größe von ca. 20 x 6 cm passt es elegant auf gängige Flaschenhälse und lässt sich einfach aufstecken. Auf Wunsch ist das Schild personalisierbar und wird so zu einer ganz individuellen Überraschung für Geburtstagskinder. Ideal als Deko für die Feier oder als besondere Geschenkidee.",
+      "tags": [
+        "Geburtstag",
+        "Geschenk"
+      ],
+      "price": 12.0,
+      "size": "20x6cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DA4NJ",
+      "category": "3D"
+    },
+    {
       "name": "Hasen mit Spiralenmuster",
       "description": "Eine fröhliche Hasenfamilie bringt Schwung in deine Osterdeko: Fünf bunte, spiralförmig gestreifte Deko-Hasen mit niedlichen Ohren in einzeln kombinierbaren Farben (Weiß, Blau, Rot, Braun, Grün) tollen im Grün der Natur herum. Perfekt kombinierbar für individuelle Sets – sie sind robust, detailreich und ein echter Hingucker auf Tisch, Regal oder Fensterbank.",
       "tags": [
@@ -69,6 +85,26 @@
       "category": "3D"
     },
     {
+      "name": "Geschenkgitterbonbons",
+      "description": "Diese dekorativen Geschenkgitterbonbons im 3D-Druck vereinen verspieltes Design mit liebevollen Details. Die Bonbonform mit feinem Gitternetz und zarten Schleifenenden ist ein echter Blickfang und eignet sich wunderbar als Dekoration für Geburtstage, Hochzeiten, Ostern oder Weihnachten und können mit Kleinigkeiten gefüllt werden.",
+      "tags": [
+        "Deko",
+        "Geburtstag",
+        "Geschenk",
+        "Weihnachten",
+        "Ostern",
+        "Hochzeit"
+      ],
+      "price": 4.0,
+      "size": "12x6cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DAH9X",
+      "category": "3D"
+    },
+    {
       "name": "Rosen oder Tulpe",
       "description": "3D-gedruckte Blumen in atemberaubenden Farben wie leuchtend Rot (Tulpe) oder irisierend Blau-Grün (Rose) mit flexiblen Stielen – langlebig und immer frisch ohne Pflege. Perfekt in der texturierten Kunststein-Vase für einen modernen Tisch-Deko-Look oder als Geschenk für Blumenliebhaber. Robuste PLA-Qualität, wetterbeständig für Innen- und Außeneinsatz, kombiniert Naturfeeling mit zeitlosem Design.\nFarbe auf Wunsch",
       "tags": [
@@ -82,6 +118,50 @@
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "3DB3G6",
+      "category": "3D"
+    },
+    {
+      "name": "Doppelherz",
+      "description": "",
+      "tags": [],
+      "price": 6.0,
+      "size": "",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DC4UF",
+      "category": "3D"
+    },
+    {
+      "name": "Noodler Würmer klein",
+      "description": "",
+      "tags": [
+        "Geschenk"
+      ],
+      "price": 5.0,
+      "size": "",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DFLJ4",
+      "category": "3D"
+    },
+    {
+      "name": "Vasen 3D Druck",
+      "description": "",
+      "tags": [
+        "Haushalt",
+        "Deko"
+      ],
+      "price": 6.0,
+      "size": "",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DFZNC",
       "category": "3D"
     },
     {
@@ -149,6 +229,26 @@
       "category": "3D"
     },
     {
+      "name": "Geschenkgitterboxen",
+      "description": "Wer sagt eigentlich, dass Geschenkverpackungen langweilig sein müssen? 😍\n\nUnsere zauberhafte 3D-gedruckte Geschenkbox ist ein echter Hingucker! Mit ihrer filigranen, luftigen Wabenstruktur, der wunderschönen Schleife und den liebevollen Details wird schon die Verpackung zum kleinen Kunstwerk.\n\nDas macht sie besonders:\n- Elegantes Geschenkdesign mit dekorativer Schleife\n- Filigrane Wabenstruktur für einen außergewöhnlichen Look\n- Mit Liebe und Präzision im 3D-Druckverfahren gefertigt\n- Perfekt für kleine Überraschungen, Süßigkeiten, Schmuck oder Geldgeschenke\n\nWiederverwendbar – viel zu schön zum Wegwerfen!\n\nOb zum Geburtstag, zu Weihnachten, zum Muttertag oder einfach als kleine Aufmerksamkeit zwischendurch: Diese Geschenkbox sorgt garantiert schon vor dem Auspacken für leuchtende Augen!",
+      "tags": [
+        "Geburtstag",
+        "Geschenk",
+        "Hochzeit",
+        "Deko",
+        "Weihnachten",
+        "Ostern"
+      ],
+      "price": 5.0,
+      "size": "8xocm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DKFLW",
+      "category": "3D"
+    },
+    {
       "name": "Pistazienschale",
       "description": "Praktische Pistazienschale mit integrierter Müllschüssel: 3D-gedrucktes Design in Two-Tone (Grau mit Limettengrün) – der Schieber-Deckel hält Schalen sauber und alles ordentlich. In verschiedenen Farben erhältlich wie Blau/Weiß, Rot/Schwarz oder Pink/Grau für jeden Geschmack. Fassungsvermögen ca. 300g, spülmaschinenfest – der smarte Snack-Helfer für Küche, Sofa oder unterwegs.",
       "tags": [
@@ -162,6 +262,22 @@
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "3DLTRZ",
+      "category": "3D"
+    },
+    {
+      "name": "Wichtel klein",
+      "description": "",
+      "tags": [
+        "Weihnachten",
+        "Deko"
+      ],
+      "price": 4.0,
+      "size": "5x3cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DM264",
       "category": "3D"
     },
     {
@@ -180,14 +296,14 @@
       "category": "3D"
     },
     {
-      "name": "Wichtel Groß und Klein",
+      "name": "Wichtel Groß",
       "description": "Bunte, 3D-gedruckte Strickoptik-Gnomes – niedliche Deko-Figuren mit skandinavischem Flair für festliche Tische und Regale.\n\nProduktbeschreibung\nJeder Gnome entsteht präzise im 3D-Druck aus robustem PLA und trägt eine einzigartige, spitze Mütze in kräftigen Farben wie Orange, Blau gestreift, Lila, Gelb oder Grün. Die feine Maschenstruktur erzeugt eine täuschend echte Strickoptik beim Bart, der Mütze und dem Körper – als wären sie handgestrickt.\n\nIn Gruppen arrangiert auf Glitzer, Zimtstangen und Tannennadeln werden sie zum ultimativen Winter-Eye-Catcher – ideal für Advent, Weihnachten oder als kleines Mitbringsel. Die wetterfeste Oberfläche macht sie auch für Fensterbänke oder Balkone geeignet.\n\nDetails\nMaterial: Hochwertiges PLA-Filament (biobasiert, robust und detailtreu).\n​\nFarben: Bunte Mützenkombis (Streifen, Uni), Bart immer weiß.\n\nVarianten: Einzeln oder als Familie/Set; personalisierbar mit Namen oder Accessoires.\n​\n\nInspiration\nPlatziere sie um deinen beleuchteten Schneemann oder an Weihnachtsbaumzweigen – sie ergänzen deine anderen Kreationen wie Eicheln oder Sterne ideal.\n\nKlein 4 €\nGroß 8€",
       "tags": [
         "Weihnachten",
         "Deko"
       ],
-      "price": 4.0,
-      "size": "",
+      "price": 7.0,
+      "size": "9x7cm",
       "visible": true,
       "customizable": false,
       "salesCabinet": 0,
@@ -209,6 +325,85 @@
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "3DT9BL",
+      "category": "3D"
+    },
+    {
+      "name": "Batteriepack Fensterbeleuchtung",
+      "description": "",
+      "tags": [
+        "Deko"
+      ],
+      "price": 4.0,
+      "size": "10x6x3",
+      "visible": false,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DTMZR",
+      "category": "3D"
+    },
+    {
+      "name": "Family time Schild groß",
+      "description": "",
+      "tags": [
+        "Deko",
+        "Geschenk"
+      ],
+      "price": 15.0,
+      "size": "28x13cm",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DUEYY",
+      "category": "3D"
+    },
+    {
+      "name": "Scheemänner (mit Elektroteelicht bestückbar)",
+      "description": "",
+      "tags": [
+        "Weihnachten",
+        "Deko",
+        "Geschenk"
+      ],
+      "price": 8.0,
+      "size": "14x7cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DWF3W",
+      "category": "3D"
+    },
+    {
+      "name": "Noodler Würmer groß",
+      "description": "Dieser große Noodler Wurm ist ein echter Hingucker und ein flexibler Spaß für Jung und Alt! Gefertigt im 3D-Druck besticht er durch seine wunderschöne, schillernde Oberfläche, die je nach Lichteinfall in den herrlichsten Blau-, Violett- und Grüntönen!",
+      "tags": [
+        "Geschenk"
+      ],
+      "price": 8.0,
+      "size": "",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DWJWQ",
+      "category": "3D"
+    },
+    {
+      "name": "Adventzahlen 1-4",
+      "description": "Die Adventzahlen 1–4 sind liebevoll gestaltete 3D-Dekoanhänger aus Holz im handlichen Format von ca. 5 cm. Jede Zahl ist mit einer feinen weißen Schleife versehen und eignet sich wunderbar, um die vier Adventssonntage stilvoll zu markieren – ob am Adventkranz, auf der Festtafel oder als zauberhaftes Detail an Geschenken und weihnachtlichen Dekorationen. Auf Wunsch lassen sie sich personalisieren und werden so zu einem ganz besonderen Hingucker",
+      "tags": [
+        "Deko",
+        "Weihnachten"
+      ],
+      "price": 4.0,
+      "size": "5cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "3DWXCD",
       "category": "3D"
     },
     {
@@ -260,6 +455,21 @@
       "category": "EP"
     },
     {
+      "name": "Frösche aus Epoxidharz",
+      "description": "Diese handgefertigten Frösche aus Epoxidharz sind kleine Unikate mit glänzender Oberfläche und faszinierenden Farbverläufen. Jedes Stück wird liebevoll von Hand gegossen und gestaltet, wodurch ein individuelles Muster mit schimmernden Akzenten entsteht. Mit einer Größe von ca. 9 x 12 cm eignen sie sich wunderbar als Blickfang für Regal, Fensterbank, Schreibtisch oder als besonderes Geschenk. Jeder Frosch ist ein Unikat, konkrete Farbwünsche lassen sich ungefähr umsetzen, aber nicht zu 100%.",
+      "tags": [
+        "Deko"
+      ],
+      "price": 8.0,
+      "size": "9x12cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "EP2PS3",
+      "category": "EP"
+    },
+    {
       "name": "Elefant bepflanzbar",
       "description": "Mini-Elefant „Glanzstück“ – Dekoratives Pflanzgefäß aus Epoxidharz\nEin kleiner Glücksbringer mit großer Wirkung! Diese kunstvollen Mini-Elefanten sind nicht nur ein Blickfang für jedes Regal, sondern auch ein kreatives Zuhause für deine kleinsten Pflanzen. Durch das glänzende Epoxidharz und die individuellen Farbeinschlüsse wird jeder Elefant zu einem kleinen Unikat.\nDas macht sie besonders:\nIndividuelle Farbwahl: Ob tiefes Ozeanblau oder edles Weinrot mit Kupfereffekten – wir fertigen deinen Elefanten in deiner Wunschfarbe an!\nEdle Optik: Das hochwertige Epoxidharz sorgt für eine glatte, gläserne Oberfläche und eine faszinierende Farbtiefe.\nVielseitig bepflanzbar: Perfekt geeignet für kleine Sukkulenten, Ableger oder als origineller Halter für Trockenblumen.\nHandgefertigte Unikate: Durch den Gießprozess entstehen einzigartige Muster und Strukturen, die kein zweites Mal existieren.\nProduktdetails:\nMaterial: Hochwertiges Epoxidharz (robust & langlebig).\nBesonderheit: Verschiedene Farben und Effekte (z.B. Metallic, Blattgold-Optik) auf Anfrage möglich.\nFunktion: Kleiner Übertopf / Deko-Objekt.\nGeschenk-Tipp: Ein ideales Mitbringsel für Elefanten-Fans und Pflanzenliebhaber.",
       "tags": [
@@ -285,7 +495,7 @@
       "price": 6.0,
       "size": "11cm x 5cm",
       "visible": true,
-      "customizable": true,
+      "customizable": false,
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "EP3PHO",
@@ -302,7 +512,7 @@
       "visible": true,
       "customizable": true,
       "salesCabinet": 0,
-      "stock": 2,
+      "stock": 0,
       "articleNumber": "EP6TEK",
       "category": "EP"
     },
@@ -331,7 +541,7 @@
       ],
       "price": 6.0,
       "size": "ca. 7cm",
-      "visible": false,
+      "visible": true,
       "customizable": false,
       "salesCabinet": 0,
       "stock": 0,
@@ -348,7 +558,7 @@
       "price": 15.0,
       "size": "13cm x 20cm x 6,5cm",
       "visible": true,
-      "customizable": true,
+      "customizable": false,
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "EPIJJ8",
@@ -387,6 +597,23 @@
       "category": "LA"
     },
     {
+      "name": "Bucheinmerker groß",
+      "description": "",
+      "tags": [
+        "Haushalt",
+        "Personalisierbar",
+        "Geschenk"
+      ],
+      "price": 5.0,
+      "size": "17x5",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LA5QXW",
+      "category": "LA"
+    },
+    {
       "name": "Herbstkürbis",
       "description": "Dieser liebevoll gefertigte Herbstkürbis aus Holz bringt mit seinem eleganten Schriftzug „Herbstliebe“ eine gemütliche Atmosphäre in dein Zuhause. Mit einer Größe von 22 x 22 cm eignet er sich wunderbar als Deko für die Wand, Tür oder den Fensterrahmen und lässt sich dank des Juteschnürchens ganz einfach aufhängen. Auf Wunsch personalisieren wir den Kürbis gerne mit deinem individuellen Wunschtext – so wird er zu einem ganz persönlichen Unikat für die Herbstzeit.",
       "tags": [
@@ -397,7 +624,7 @@
       "size": "22x22",
       "visible": true,
       "customizable": true,
-      "salesCabinet": 4,
+      "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "LA6BPS",
       "category": "LA"
@@ -409,12 +636,25 @@
         "Geschenk"
       ],
       "price": 8.0,
-      "size": "",
+      "size": "20x7cm",
       "visible": true,
       "customizable": true,
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "LA7SQL",
+      "category": "LA"
+    },
+    {
+      "name": "Schlüsselanhänger",
+      "description": "",
+      "tags": [],
+      "price": 3.0,
+      "size": "",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LA7VL3",
       "category": "LA"
     },
     {
@@ -434,7 +674,23 @@
       "category": "LA"
     },
     {
-      "name": "Wunscherfüller",
+      "name": "Glücksmomente",
+      "description": "",
+      "tags": [
+        "Geschenk",
+        "Silvester"
+      ],
+      "price": 3.0,
+      "size": "",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LA9CVJ",
+      "category": "LA"
+    },
+    {
+      "name": "Wunscherfüller mit Reagenzglas",
       "description": "Personalisierte Wunscherfüller – magische Glitzer‑Geschenke für jeden Anlass.\n\nProduktbeschreibung\nEin kleines Glasröhrchen mit Glitzer, Sternen oder Perlen wird mit einem Korken verschlossen und an einer lasergeschnittenen Holzplatte befestigt. Motive wie Ballons, Figuren mit Geschenken, Feen oder Gnome, Sprüche wie „Happy Birthday“, „Frohe Weihnachten“ oder „Deine Träume können wahr werden“ können nach belieben graviert werden.\n\nDas Band aus Jute sorgt für rustikalen Charme – ideal als Anhänger an Flaschen oder als eigenständiges Mini‑Geschenk. Perfekt für Wünsche, die in Glitzer aufgehen.\n\nDetails\nMaterial: Glasröhrchen mit Korken, Birkenholz‑Platte, Glitzerfüllung.\nPersonalisierung: Verschiedene Motive (Geburtstag, Weihnachten, Träume) oder eigener Spruch.",
       "tags": [
         "Geschenk"
@@ -465,14 +721,29 @@
       "category": "LA"
     },
     {
+      "name": "Teelichthalteer",
+      "description": "",
+      "tags": [
+        "Deko"
+      ],
+      "price": 15.0,
+      "size": "20x20cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAA5YY",
+      "category": "LA"
+    },
+    {
       "name": "Herz",
       "description": "Lavendel-Herz aus Holz – romantische Wanddekoration ohne Personalisierung.\n\nProduktbeschreibung\nDieses zarte Herz aus filigranem Holz mit kunstvollem Schnittmuster und frischem Lavendelduft bringt Romantik in jedes Zimmer – ganz ohne individuelle Gravur. Der Kranz aus Lavendel und Baby's Breath ist natürlich gebunden und sorgt für ein duftendes Highlight an der Wand, ideal als universelles Geschenk zum Jahrestag oder als Hochzeitsdekoration.\n\nDesign\nFiligranes Herz mit Blattmuster (festes Design, nicht anpassbar)\n\nVerschiedene Blumen- oder Bandvarianten möglich (je nach Shop-Auswahl)\n\nKeine Personalisierung – puristisch und vielseitig einsetzbar\n\nDetails\nMaterial: geschnittenes Holz, getrockneter Lavendel und Blüten\n\nAufhängung: grünes Band oder Schleife\n\nGröße: ca. Herzform (je nach Modell)\n\nPerfekt für Schlafzimmer, Wohnraum oder saisonale Deko",
       "tags": [
         "Geschenk",
         "Deko"
       ],
-      "price": 20.0,
-      "size": "20cm",
+      "price": 15.0,
+      "size": "5x12cm",
       "visible": true,
       "customizable": false,
       "salesCabinet": 0,
@@ -497,7 +768,7 @@
       "category": "LA"
     },
     {
-      "name": "Bucheinmerker",
+      "name": "Bucheinmerker klein",
       "description": "Der „Books & Coffee“ Lesezeichen aus Holz ist der perfekte Begleiter für alle Bücherliebhaber und Kaffeefans.\n\nProduktbeschreibung\nDieses filigrane Lesezeichen aus hellem Holz wird präzise gelasert und zeigt ein charmantes Motiv: Stapel von Büchern mit einer dampfenden Tasse Kaffee, Pflanzen und dem Slogan „Books & Coffee“ sowie „Adopted“ – als ob das Lesezeichen ein eigenes Haustier wäre. Es hält die Seite sicher mit einem schmalen Schlitz ohne das Buch zu beschädigen.\n\nIdeal als kleines Geschenk zu Geburtstag, Weihnachten oder einfach für Leseratten, die beim Lesen nicht auf ihren Kaffee verzichten wollen. Das natürliche Holz sorgt für Wärme und Langlebigkeit, perfekt für den täglichen Einsatz in Romanen, Krimis oder Kochbüchern.\n\nDetails\nMaterial: Feines, lasergeschnittenes Holz (lecht und robust).\nGröße: Schmal und flach, passend für jedes Buch.\nPersonalisierung: Verschiedene Motive (z.B. Bücher, Kaffee, Pflanzen, Herzen) und Gravuren möglich – Namen, Zitate oder Widmungen auf Wunsch.\nVarianten: „Books & Coffee“ oder andere Themen wie „Adopt me“ für mehr Individualität",
       "tags": [
         "Geschenk"
@@ -554,7 +825,7 @@
       "size": "12cm x 11cm x 4cm",
       "visible": true,
       "customizable": true,
-      "salesCabinet": 1,
+      "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "LAKBCD",
       "category": "LA"
@@ -594,6 +865,21 @@
       "category": "LA"
     },
     {
+      "name": "Weihnachtsmann mit Schlitten",
+      "description": "",
+      "tags": [
+        "Weihnachten"
+      ],
+      "price": 12.0,
+      "size": "",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LALB3B",
+      "category": "LA"
+    },
+    {
       "name": "Windlicht",
       "description": "Elegantes Windlicht aus satiniertem Glas in dunkler Steinoptik, fein graviert mit Pusteblumen und Schriftzug „Glücksmomente“. Durch die Gravur leuchtet das Kerzenlicht sanft hindurch und zaubert eine stimmungsvolle Atmosphäre auf Tisch, Fensterbank oder Balkon. Erhältlich mit verschiedenen Motiven und Sprüchen – ideal als Geschenk oder für deine eigenen Wohlfühlmomente.\nFarben:\nSchwarz, Stein und Weiß",
       "tags": [
@@ -613,7 +899,8 @@
       "name": "Adventskalender personalisiert",
       "description": "Personalisierbarer Adventskalender aus Holz mit Stoffbeuteln – perfekt zum Befüllen und Verschenken.\n\nProduktbeschreibung\nDieser liebevoll gestaltete Adventskalender aus hochwertigem Holz wird zum echten Hingucker in der Weihnachtszeit.\nOb für Kinder oder Erwachsene – durch die personalisierte Gravur mit Namen wird jeder Kalender zu einem ganz persönlichen Unikat. Die 24 Stoffbeutel können individuell befüllt werden (z.B. mit Süßigkeiten, kleinen Spielzeugen, Gutscheinen oder Botschaften) und sind mehrfach wiederverwendbar.\n\nPersonalisierung\nName / Wunschtext frei wählbar\n\nVerschiedene Motive (z.B. Rentier, Sterne, Weihnachtsmotive – je nach Auswahl im Shop)\n\nAuf Wunsch unterschiedliche Schriftarten möglich (falls angeboten)\n\nDetails\nMaterial: Holz (graviert) und Stoffbeutel mit Zugband\n\nAnzahl Beutel: 24 Stück\n\nWiederverwendbar für jedes Jahr\n\nIdeal als Geschenk für Kinder, Familie, Freunde oder als Deko im Wohnzimmer/Kinderzimmer",
       "tags": [
-        "Weihnachten"
+        "Weihnachten",
+        "Geschenk"
       ],
       "price": 25.0,
       "size": "32cm x 29cm",
@@ -688,6 +975,38 @@
       "category": "LA"
     },
     {
+      "name": "Wichtel aus Holz",
+      "description": "",
+      "tags": [
+        "Weihnachten",
+        "Deko"
+      ],
+      "price": 4.0,
+      "size": "14x6cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAR6KA",
+      "category": "LA"
+    },
+    {
+      "name": "Schutzengel",
+      "description": "",
+      "tags": [
+        "Deko",
+        "Geschenk"
+      ],
+      "price": 8.0,
+      "size": "12cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAR9ZW",
+      "category": "LA"
+    },
+    {
       "name": "Flaschenkorken",
       "description": "Personalisierte Holzkorken mit humorvollen Sprüchen – der witzige Abschluss für Wein- oder Sektflaschen.\n\nProduktbeschreibung\nDiese runden Holzpfropfen aus hellem Buchenholz sind mit Lasergravur versehen und tragen lustige Sprüche wie „Lass uns über Wein reden“, „Der Klügere kippt nach“, „Kann Spuren von Alkohol enthalten“ oder „Happy Birthday“. Sie dienen als dekorativer Verschluss  und machen jede Flasche zum Gesprächsthema.\n\nPerfekt für Partys, Geburtstage oder als Gastgeschenk – sie zaubern ein Lächeln und sind wiederverwendbar. Die natürliche Holzmaserung unterstreicht den handgemachten Charme.\n\nDetails\nMaterial: Massives Buchenholz mit Korkaufsatz (abdichtend).\n\nGröße: Ca. 3–4 cm Durchmesser, passend für Standardflaschen.\n\nPersonalisierung: verschiedene Sprüche verfügbar oder eigener Text auf Wunsch.\n\nEinsatz: Verschluss, Etikett oder Deko für Wein, Sekt, Likör.",
       "tags": [
@@ -695,7 +1014,7 @@
         "Deko"
       ],
       "price": 3.0,
-      "size": "",
+      "size": "3cm Durchmesser",
       "visible": true,
       "customizable": true,
       "salesCabinet": 0,
@@ -749,6 +1068,21 @@
       "category": "LA"
     },
     {
+      "name": "Elch / Rentier mit Schokonase",
+      "description": "Dieser liebevoll gefertigte Elch mit Schokonase ist ein charmantes Highlight für die Weihnachtszeit. Aus hellem Holz gefertigt, steht er mit seinem Geweih, der kleinen Schleife und dem ovalen Standfuß stabil auf Tisch, Fensterbank oder Regal. Die rote Schokokugel dient als Nase und macht das Rentier zugleich zu einer kleinen Aufmerksamkeit. Mit den Maßen von ca. 21 x 10 x 5,5 cm passt er wunderbar als festliche Tischdeko, als Mitbringsel oder als personalisierbares Geschenk – auf Wunsch lässt sich das Rentier individuell gestalten und wird so zu einem ganz persönlichen Weihnachtsboten.",
+      "tags": [
+        "Weihnachten"
+      ],
+      "price": 6.0,
+      "size": "21x10x5,5 cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAVZB2",
+      "category": "LA"
+    },
+    {
       "name": "Leonardo Weinglas Selezione 750ml",
       "description": "Edle Weingläser, die deinen Club, dein Logo oder deinen Spruch stilvoll präsentieren.\n\nDiese hochwertigen Weingläser werden von mir per Lasergravur mit dem gewünschten Vereinslogo, jedem anderen Logo oder einem individuellen Spruch veredelt – perfekt für Fans, Mitglieder und alle, die etwas Persönliches suchen. Die feinmatte Gravur ist dauerhaft haltbar, spülmaschinengeeignet und bleibt auch bei täglichem Gebrauch klar und scharf. Ob als Geschenk zu Jubiläen, Ehrungen, Vereinsfeiern oder einfach für den Genuss zuhause – aus diesen Gläsern schmeckt Wein, Sekt oder Saft gleich doppelt so gut.",
       "tags": [
@@ -763,6 +1097,38 @@
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "LAX",
+      "category": "LA"
+    },
+    {
+      "name": "Familyschild klein",
+      "description": "",
+      "tags": [
+        "Deko",
+        "Geschenk"
+      ],
+      "price": 8.0,
+      "size": "15x6cm",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAXBYN",
+      "category": "LA"
+    },
+    {
+      "name": "Happy Birthday Geschenkanhänger",
+      "description": "",
+      "tags": [
+        "Geburtstag",
+        "Geschenk"
+      ],
+      "price": 1.5,
+      "size": "10x6cm",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAXG4A",
       "category": "LA"
     },
     {
@@ -782,6 +1148,37 @@
       "category": "LA"
     },
     {
+      "name": "Anhänger Weihnachten",
+      "description": "",
+      "tags": [
+        "Weihnachten",
+        "Deko"
+      ],
+      "price": 7.0,
+      "size": "14cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAZD32",
+      "category": "LA"
+    },
+    {
+      "name": "Weihnachtsbaum",
+      "description": "Dieser filigrane Weihnachtsbaum aus Holz bringt festliche Stimmung in dein Zuhause. Die feinen Laserschnitt-Motive mit Sternen, Mond und winterlichen Details machen ihn zu einem besonderen Blickfang auf Sideboard, Fensterbrett oder Festtagstisch - ideal für Weihnachtsliebhaber und alle, die individuelle Deko schätzen.",
+      "tags": [
+        "Weihnachten"
+      ],
+      "price": 20.0,
+      "size": "",
+      "visible": true,
+      "customizable": false,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "LAZDCB",
+      "category": "LA"
+    },
+    {
       "name": "Hasenanhänger mit Puschelschwänzchen",
       "description": "Bunte Holzanhänger-Hasen mit flauschigem Puschelschwanz – liebevoll bemalt und bereit zum Aufhängen an Osterstrauch, Geschenken oder Kränzen. Erhältlich in verschiedenen Farben und Größen, so dass du deine Deko perfekt aufeinander abstimmen kannst. Leicht und robust, ideal für Familien mit Kindern und alle, die eine fröhliche, verspielte Osteratmosphäre lieben.\nGroß 3€ Mittel 2€ Klein 1€",
       "tags": [
@@ -792,7 +1189,7 @@
       "price": 1.0,
       "size": "",
       "visible": true,
-      "customizable": true,
+      "customizable": false,
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "LAZEPS",
@@ -803,10 +1200,11 @@
       "description": "Moderner Deko-Wichtel „Skandi-Style“ – Individuelle Auswahl\nHole dir nordischen Charme in dein Zuhause! Unsere minimalistischen Wichtel bestechen durch ihr cleanes Design und den spannenden Kontrast zwischen matter Struktur und glänzender Glasur. Jeder Wichtel ist ein charakterstarkes Einzelstück und wartet darauf, dein Lieblingsplatz zu verschönern.",
       "tags": [
         "Geschenk",
-        "Deko"
+        "Deko",
+        "Weihnachten"
       ],
       "price": 7.0,
-      "size": "ca. 7cm",
+      "size": "11x7 cm",
       "visible": true,
       "customizable": true,
       "salesCabinet": 0,
@@ -829,21 +1227,6 @@
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "SB9L1E",
-      "category": "SB"
-    },
-    {
-      "name": "Vasen in 2 Farben",
-      "description": "Pastell-Duo „Frühlingserwachen“ – Kunststein-Design mit Struktur\nBringe frischen Wind und sanfte Farben in dein Zuhause! Diese handgefertigten Objekte aus hochwertigem Kunststein bestechen durch ihr minimalistisches Design und die Kombination aus glatten Oberflächen und einer feinen Riffel-Struktur. In zartem Rosé, Flieder und Mintgrün setzen sie stilvolle Akzente in jeder Dekoration.\nWähle dein Lieblingsstück (oder kombiniere beide):\nDie kleine Solitär-Vase (Links): Eine bauchige Form in Reinweiß und Rosé. Die strukturierte untere Hälfte verleiht ihr einen modernen Griff. Ideal für einzelne Trockenblumen oder einen kleinen Frühlingszweig.\nDer schlanke Kerzenhalter (Rechts): Ein eleganter, zylindrischer Halter in Flieder und Mint. Besonders edel: Die feinen Goldeinschlüsse (Blattgold-Optik) im unteren Bereich sorgen für einen luxuriösen Touch. Perfekt für Stabkerzen.\nProduktdetails auf einen Blick:\nMaterial: Hochwertiger Kunststein / Gießmasse – massiv und standfest.\nDesign: Zweifarbiges „Dipped“-Design in Pastelltönen mit haptischer Riffel-Optik.\nUnikat-Charakter: Durch die Handfertigung und die individuellen Gold-Akzente ist jedes Stück ein Einzelstück.\nDeko-Tipp: Das Duo wirkt besonders harmonisch auf einem Holztablett oder kombiniert mit grünen Pflanzen (wie auf dem Foto).",
-      "tags": [
-        "Deko"
-      ],
-      "price": 6.0,
-      "size": "ca. 11cm",
-      "visible": true,
-      "customizable": true,
-      "salesCabinet": 0,
-      "stock": 0,
-      "articleNumber": "SB9SM5",
       "category": "SB"
     },
     {
@@ -972,21 +1355,6 @@
       "category": "SB"
     },
     {
-      "name": "Vasen aus Reysin Steingut mit Holzsockel",
-      "description": "Diese exklusiven Vasen aus Reysin Steingut vereinen robuste Handwerkskunst mit einem modernen, facettierten Design in Weiß und Lila. Optional auf natürlichem Holzsockel präsentiert, brechen sie Licht durch dreieckige Strukturen und schaffen skulpturale Highlights in jedem Raum.\n\nDas zylindrische, reliefartige Muster verleiht Tiefe und Stil – ideal für Trockendekoration oder als reine Objekte. Reysin Steingut ist langlebig, hitzebeständig, hergestellt aus feiner, glasierter Keramik für Premium-Qualität und Alltagstauglichkeit.\n\nPerfekt für Sideboards, Regale oder Gruppierungen in Wohn- und Büroambientes – das Weiß für zeitlose Neutralität, oder fabig für edle Akzente. Robust und stabil durch den Holzsockel, geeignet für Trockenpflanzen oder minimalistische Präsentation.\n\nMit feuchtem Tuch säubern, weitere Farben auf Anfrage.",
-      "tags": [
-        "Deko"
-      ],
-      "price": 6.0,
-      "size": "12cm x 5cm",
-      "visible": true,
-      "customizable": false,
-      "salesCabinet": 2,
-      "stock": 2,
-      "articleNumber": "SBYI3C",
-      "category": "SB"
-    },
-    {
       "name": "Hasenfigur",
       "description": "Niedliche Hasenfigur aus Kunststein, die sich mit den Pfoten die Augen zuhält – perfekt für eine verspielte Osterdeko mit Symbolcharakter „Ich seh’ dich nicht“. Die feine Fellstruktur und das matte Weiß wirken besonders edel auf Regal, Fensterbank oder im Osterkörbchen. Robust, standfest und pflegeleicht, ideal auch als kleines Geschenk für Hasen- und Deko-Liebhaber.",
       "tags": [
@@ -1021,12 +1389,13 @@
     },
     {
       "name": "Adventskranz aus Altholzbalken",
-      "description": "Rustikaler Holzstamm-Kerzenhalter mit personalisierten Gläsern\n\nDieser vielseitige Kerzenhalter aus natürlichem Holzstamm überzeugt durch seine schlichte Eleganz und hochwertige Verarbeitung. Vier Gläser mit angebrachten Holzschildern (gravierte Zahlen 1, 2, 3, 4) bieten sicheren Halt für Teelichter oder Stumpenkerzen und laden zu individuellen Gestaltungsmöglichkeiten ein. Ohne saisonale Deko ist er ganzjährig ein stilvoller Hingucker auf Tisch oder Regal.\n\nHighlights des Designs\n- Personalisierte Nummern: Die Holzschilder 1-4 machen ihn ideal für Adventszählung, Geburtstage oder andere Anlässe – flexibel und zeitlos.\n- Rustikales Holz: Der natürliche Stamm verleiht Wärme und Charakter, robust und nachhaltig gefertigt.\n- Ganzjährig einsetzbar: Pur ohne Tannengrün, Zapfen oder Orangen als minimalistische Deko für jedes Event; mit Weihnachtselementen zum festlichen Eyecatcher.\n\nPraktische Details\nDie Gläser mit Juteschnur sind stabil und flammensicher, Maße ca. 50x20 cm, kann sich aber ändern. Perfekt für Maker-Fans oder als personalisiertes Geschenk – lädt zum Selberdekorieren ein!",
+      "description": "Rustikaler Holzstamm-Kerzenhalter mit personalisierten Gläsern\n\nDieser vielseitige Kerzenhalter aus natürlichem Holzstamm überzeugt durch seine schlichte Eleganz und hochwertige Verarbeitung. Vier Gläser mit angebrachten Holzschildern (gravierte Zahlen 1, 2, 3, 4) bieten sicheren Halt für Teelichter oder Stumpenkerzen und laden zu individuellen Gestaltungsmöglichkeiten ein. Ohne saisonale Deko ist er ganzjährig ein stilvoller Hingucker auf Tisch oder Regal.\n\nHighlights des Designs\n- Personalisierte Nummern: Die Holzschilder 1-4 machen ihn ideal für Adventszählung, Geburtstage oder andere Anlässe – flexibel und zeitlos.\n- Rustikales Holz: Der natürliche Stamm verleiht Wärme und Charakter, robust und nachhaltig gefertigt.\n- Ganzjährig einsetzbar: Pur ohne Tannengrün, Zapfen oder Orangen als minimalistische Deko für jedes Event; mit Weihnachtselementen zum festlichen Eyecatcher.\n\nPraktische Details\nDie Gläser mit Juteschnur sind stabil und flammensicher, Maße ca. 50x20 cm, kann sich aber ändern. Perfekt für Maker-Fans oder als personalisiertes Geschenk – lädt zum Selberdekorieren ein!\n\nDabei sind der Holzbalken, die Gläser und die 4 Nummern. Deko und Kerzen müssen selbst beschafft werden. Bitte Vorlaufzeit von 4 Wochen einrichten, jeder Balken wird individuell gefertigt.",
       "tags": [
-        "Weihnachten"
+        "Weihnachten",
+        "Deko"
       ],
-      "price": 60.0,
-      "size": "50cm x 20cm x 20cm",
+      "price": 80.0,
+      "size": "50cm x 20cm x 20cm (ungefähr, variiert bis zu 50cm x 30cm x 30cm)",
       "visible": true,
       "customizable": false,
       "salesCabinet": 0,
@@ -1035,18 +1404,69 @@
       "category": "WO"
     },
     {
+      "name": "Sternanhänger",
+      "description": "",
+      "tags": [
+        "Weihnachten",
+        "Deko"
+      ],
+      "price": 2.0,
+      "size": "5cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "WO4QJ5",
+      "category": "WO"
+    },
+    {
+      "name": "Baumscheibenanhänger",
+      "description": "",
+      "tags": [
+        "Deko",
+        "Weihnachten"
+      ],
+      "price": 2.0,
+      "size": "5cm",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "WO885D",
+      "category": "WO"
+    },
+    {
       "name": "Balken mit 4 Reagenzgläsern",
-      "description": "Rustikales Blumen- oder Kräuter-Halter-Set aus altem Dachbalken mit vier eingelassenen Glasröhrchen und Korkverschluss – handgefertigt für authentischen Charme. Umwickelt mit Jutespule für extra Landhaus-Feeling, perfekt als Tischdeko mit frischen Blumen, Gewürzen oder Teelichtern. Ideal für Ostertafeln, Hochzeiten oder alltägliche Frühlingsakzente in natürlicher Schönheit.",
+      "description": "Ein Stück Natur für deine vier Wände: Dieser handgefertigte Holzklotz aus einer Baumscheibe bietet vier eingearbeitete Bohrungen, in denen die mitgelieferten Reagenzgläser aus Glas mit Korkverschluss ihren Platz finden. Die natürliche Maserung und die lebendige Kante machen jedes Exemplar zu einem Unikat – kein Stück gleicht dem anderen.\n\nUmwickelt mit einem Band aus Jute und einer feinen Spitzenborte bringt der Balken rustikalen Charme mit einem Hauch Romantik in dein Zuhause. Ob als außergewöhnliche Vase für einzelne Blüten und Zweige, als kleine Anzuchtstation für Stecklinge oder als dekorativer Blickfang auf der Fensterbank, dem Esstisch oder der Kommode – die Gläser lassen sich jederzeit neu bestücken und mit Wasser, Sand, Kies oder kleinen Schätzen füllen.\n\nMit einer Größe von ca. 14 cm x 15 cm passt der Balken wunderbar auf nahezu jede Fläche. Auf Wunsch fertigen wir dir gerne eine Variation in deiner Wunschgröße oder mit abweichender Anzahl an Gläsern – sprich uns einfach an. So entsteht ein persönliches Deko-Objekt, das sich auch hervorragend als Geschenk eignet, etwa zur Hochzeit, zum Einzug oder einfach als kleine Aufmerksamkeit für liebe Menschen.",
       "tags": [
         "Deko"
       ],
       "price": 20.0,
-      "size": "ca. 14cm x 15cm",
+      "size": "ca. 14cm x 15cm (Variationen möglich)",
       "visible": true,
       "customizable": false,
       "salesCabinet": 0,
       "stock": 0,
       "articleNumber": "WOJCO3",
+      "category": "WO"
+    },
+    {
+      "name": "Balken mit Kerzenhalter",
+      "description": "",
+      "tags": [
+        "Deko",
+        "Herbst",
+        "Ostern",
+        "Hochzeit",
+        "Weihnachten"
+      ],
+      "price": 20.0,
+      "size": "15x15x30",
+      "visible": true,
+      "customizable": true,
+      "salesCabinet": 0,
+      "stock": 0,
+      "articleNumber": "WOSDKZ",
       "category": "WO"
     }
   ]
